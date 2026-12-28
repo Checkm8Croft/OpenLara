@@ -79,6 +79,8 @@ const char *STR_RU[] = { ""
     , "Простые предметы"
     , "Разрешение"
     , STR_SCALE
+    , "Bar Mode"
+    , "TR1", "TR2"
 // sound options
     , "Настро{ика звука"
     , "Реверберация"

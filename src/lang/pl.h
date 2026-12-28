@@ -75,6 +75,8 @@ const char *STR_PL[] = { ""
     , "Proste przedmioty"
     , "Resolution"
     , STR_SCALE
+    , "Bar Mode"
+    , "TR1", "TR2"
 // sound options
     , "Ustaw g}lo)sno)s)c"
     , "Pog}los"

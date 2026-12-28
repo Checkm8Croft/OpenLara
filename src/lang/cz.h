@@ -75,6 +75,8 @@ const char *STR_CZ[] = { ""
     , "Jednoduch)e objekty"
     , "Rozli{sen)i"
     , STR_SCALE
+    , "Bar Mode"
+    , "TR1", "TR2"
 // sound options
     , "Nastaven)i Zvuku"
     , "Dozvuk"

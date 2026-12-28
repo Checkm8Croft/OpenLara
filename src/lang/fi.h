@@ -75,6 +75,8 @@ const char *STR_FI[] = { "Suomi"
     , "Litte~at Esineet"
     , "Resolution"
     , STR_SCALE
+    , "Bar Mode"
+    , "TR1", "TR2"
 // sound options
     , "~A~anenvoimakkus"
     , "Kaikueffekti"

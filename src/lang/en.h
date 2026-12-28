@@ -75,6 +75,8 @@ const char *STR_EN[] = { ""
     , "Simple Items"
     , "Resolution"
     , STR_SCALE
+    , "Bar Mode"
+    , "TR1", "TR2"
 // sound options
     , "Set Volumes"
     , "Reverberation"

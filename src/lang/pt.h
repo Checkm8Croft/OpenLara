@@ -75,6 +75,8 @@ const char *STR_PT[] = { ""
     , "Itens Simples"
     , "Resolution"
     , STR_SCALE
+    , "Bar Mode"
+    , "TR1", "TR2"
 // sound options
     , "Configurar o Volume"
     , "Revertebra|c+ao"

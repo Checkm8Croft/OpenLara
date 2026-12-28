@@ -717,7 +717,52 @@ namespace UI {
         Core::setDepthTest(true);
     }
 
+    // vertical distance between two stacked health / oxygen bars
+    float getBarStep() {
+        return Core::settings.detail.barMode == Core::Settings::BAR_TR2 ? 24.0f : 16.0f;
+    }
+
+    // Tomb Raider 2 PS1 bar: gradient frame, black background and five flat bands.
+    // Colors are stored as 0xAABBGGRR
+    void renderBarTR2(CommonTexType type, const vec2 &pos, const vec2 &size, float value) {
+        static const uint32 healthLeft[]  = { 0xFF0000B8, 0xFF0000F0, 0xFF0000B8, 0xFF000085, 0xFF00006E };
+        static const uint32 healthRight[] = { 0xFF00BC00, 0xFF00FF00, 0xFF00BC00, 0xFF008C00, 0xFF005C00 };
+        static const uint32 oxygenLeft[]  = { 0xFF7B7100, 0xFF9A9200, 0xFF7B7100, 0xFF6B5D00, 0xFF5B4A00 };
+        static const uint32 oxygenRight[] = { 0xFF007100, 0xFF009200, 0xFF007100, 0xFF005D00, 0xFF004A00 };
+
+        const uint32 *left  = type == CTEX_HEALTH ? healthLeft  : oxygenLeft;
+        const uint32 *right = type == CTEX_HEALTH ? healthRight : oxygenRight;
+
+        MeshBuilder *mesh = game->getMesh();
+
+        vec2 p = pos - 2.0f;
+        vec2 s = vec2(size.x + 4.0f, 18.0f);
+
+        mesh->addDynGradient(p, s, 0xFF828250, 0xFFA0A0A0, 0xFF828250, 0xFFA0A0A0);
+        mesh->addDynBar(whiteSprite, p + 2.0f, s - 4.0f, 0xFF000000);
+
+        value = clamp(value, 0.0f, 1.0f);
+        float width = (s.x - 8.0f) * value;
+        if (width < 1.0f) return;
+
+        for (int i = 0; i < 5; i++) {
+            // the right edge moves from the left color to the right one as the bar fills up
+            uint32 edge = 0;
+            for (int shift = 0; shift < 32; shift += 8) {
+                int a = (left[i]  >> shift) & 0xFF;
+                int b = (right[i] >> shift) & 0xFF;
+                edge |= uint32(a + int((b - a) * value)) << shift;
+            }
+            mesh->addDynGradient(p + vec2(4.0f, 4.0f + i * 2.0f), vec2(width, 2.0f), left[i], edge, edge, left[i]);
+        }
+    }
+
     void renderBar(CommonTexType type, const vec2 &pos, const vec2 &size, float value, uint32 fgColor = 0xFFFFFFFF, uint32 bgColor = 0x80000000, uint32 brColor1 = 0xFF4C504C, uint32 brColor2 = 0xFF748474, uint32 fgColor2 = 0) {
+        if (Core::settings.detail.barMode == Core::Settings::BAR_TR2 && (type == CTEX_HEALTH || type == CTEX_OXYGEN)) {
+            renderBarTR2(type, pos, size, value);
+            return;
+        }
+
         MeshBuilder *mesh = game->getMesh();
 
         if (brColor1 != 0 || brColor2 != 0)

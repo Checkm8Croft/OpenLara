@@ -99,8 +99,15 @@ void loadSettings(Stream *stream, void *userData) {
     if (stream) {
         uint8 version;
         stream->read(version);
-        if (version == SETTINGS_VERSION && stream->size == sizeof(Core::Settings))
+        if (version == SETTINGS_VERSION && stream->size == sizeof(Core::Settings)) {
             stream->raw((char*)&Core::settings + 1, stream->size - 1); // read settings data right after version number
+        } else if (version == 7 && stream->size == sizeof(Core::Settings) - 1) {
+            // version 7 has no detail.barMode, read the data around it and keep its default value
+            char *data   = (char*)&Core::settings;
+            int   offset = int((char*)&Core::settings.detail.barMode - data);
+            stream->raw(data + 1, offset - 1);
+            stream->raw(data + offset + 1, stream->size - offset);
+        }
         delete stream;
     }
 

@@ -3475,7 +3475,7 @@ struct Level : IGame {
 
             if (!player->dozy && (player->stand == Lara::STAND_ONWATER || player->stand == Character::STAND_UNDERWATER)) {
                 UI::renderBar(CTEX_OXYGEN, pos, size, oxygen);
-                pos.y += 16.0f;
+                pos.y += UI::getBarStep();
             }
 
             if ((!inventory->active && ((player->wpnReady() && !player->emptyHands()) || player->damageTime > 0.0f || health <= 0.2f))) {

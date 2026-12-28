@@ -75,6 +75,8 @@ const char *STR_HU[] = { ""
     , "Egyszer\"u t)argyak"
     , "Felbont)as"
     , STR_SCALE
+    , "Bar Mode"
+    , "TR1", "TR2"
 // sound options
     , "Hanger\"o be)all)it)asa"
     , "Visszaver\"od)es"

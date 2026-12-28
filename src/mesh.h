@@ -1349,6 +1349,15 @@ struct MeshBuilder {
         vCount += 4;
     }
 
+    // corner order: top left, top right, bottom right, bottom left
+    void addDynGradient(const vec2 &pos, const vec2 &size, uint32 tl, uint32 tr, uint32 br, uint32 bl) {
+        addDynBar(whiteSprite, pos, size, tl);
+        Vertex *vertices = dynVertices + dynVCount - 4;
+        vertices[1].light.value = tr;
+        vertices[2].light.value = br;
+        vertices[3].light.value = bl;
+    }
+
     void addDynFrame(const vec2 &pos, const vec2 &size, uint32 color1, uint32 color2) {
         dynCheck(4 * 6);
 

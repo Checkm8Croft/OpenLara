@@ -90,6 +90,9 @@ enum StringID {
     , STR_SCALE_75
     , STR_SCALE_50
     , STR_SCALE_25
+    , STR_OPT_BAR_MODE
+    , STR_BAR_TR1
+    , STR_BAR_TR2
 // sound options
     , STR_SET_VOLUMES
     , STR_REVERBERATION

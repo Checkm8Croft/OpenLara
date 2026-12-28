@@ -75,6 +75,8 @@ const char *STR_SV[] = { ""
     , "Enkla Objekt"
     , "Uppl~osning"
     , STR_SCALE
+    , "Bar Mode"
+    , "TR1", "TR2"
 // sound options
     , "St~all in Volym"
     , "Eko"

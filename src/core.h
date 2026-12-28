@@ -365,13 +365,14 @@ namespace Core {
     #endif
     } support;
 
-#define SETTINGS_VERSION 7
+#define SETTINGS_VERSION 8
 #define SETTINGS_READING 0xFF
 
     struct Settings {
         enum Quality  { LOW, MEDIUM, HIGH };
         enum Stereo   { STEREO_OFF, STEREO_SBS, STEREO_ANAGLYPH, STEREO_SPLIT, STEREO_VR };
         enum Scale    { SCALE_25, SCALE_50, SCALE_75, SCALE_100 };
+        enum BarMode  { BAR_TR1, BAR_TR2 };
 
         uint8 version;
 
@@ -389,6 +390,7 @@ namespace Core {
             uint8 scale;
             uint8 vsync;
             uint8 stereo;
+            uint8 barMode;
             void setFilter(Quality value) {
                 if (value > MEDIUM && !(support.maxAniso > 1))
                     value = MEDIUM;
@@ -965,6 +967,7 @@ namespace Core {
         settings.detail.vsync        = true;
         settings.detail.stereo       = Settings::STEREO_OFF;
         settings.detail.scale        = Settings::SCALE_100;
+        settings.detail.barMode      = Settings::BAR_TR1;
         settings.audio.music         = SND_MAX_VOLUME;
         settings.audio.sound         = SND_MAX_VOLUME;
         settings.audio.reverb        = true;
