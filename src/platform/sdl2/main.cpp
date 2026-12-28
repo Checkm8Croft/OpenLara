@@ -485,7 +485,7 @@ void inputUpdate() {
 
 void print_help(int argc, char **argv) {
     
-    printf("%s [OPTION]\nA open source re-implementation of the classic Tomb Raider engine.\n",
+    printf("%s [OPTION] [LEVEL]\nA open source re-implementation of the classic Tomb Raider engine.\n",
            argc ? argv[0] : "OpenLara");
     puts("-d [DIRECTORY]  directory where data files are");
     puts("-l [FILE]       load a specific level file");
@@ -533,6 +533,16 @@ int main(int argc, char **argv) {
         contentDirLen < 254) {
         contentDir[contentDirLen] = '/';
         contentDir[contentDirLen+1] = '\0';
+    }
+
+    // the level can also be passed as a plain argument: OpenLara LEVEL1.PHD
+    if (!lvlName && optind < argc)
+        lvlName = argv[optind];
+
+    char lvlPath[255];
+    if (lvlName && !Game::findLevelFile(lvlName, lvlPath)) {
+        printf("level file not found: %s\n", lvlName);
+        return -1;
     }
 
     int w, h;

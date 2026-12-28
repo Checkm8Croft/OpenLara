@@ -74,6 +74,9 @@ namespace Game {
         bool playLogo = level->level.isTitle() && id == TR::LVL_MAX;
         playVideo = playVideo && (id != level->level.id);
 
+        if (id == TR::LVL_MAX && !level->level.isTitle())
+            playVideo = false;
+
         if (level->level.isTitle() && id != TR::LVL_MAX && !TR::isGameEnded)
             playVideo = false;
 
@@ -181,6 +184,44 @@ namespace Game {
         readSlots();
     }
 
+    // Finds a level file given by the user: the path as is first, then, for a bare
+    // file name, its uppercase variants inside the known data directories
+    bool findLevelFile(const char *name, char *dst) {
+        static const char *dirs[] = { "", "DATA/", "data/", "PSXDATA/", "level/1/", "level/2/", "level/3/" };
+
+        size_t len = strlen(name);
+        if (!len || len > 200)
+            return false;
+
+        bool hasPath = strchr(name, '/') || strchr(name, '\\');
+
+        char names[3][255];
+        for (int i = 0; i < 3; i++)
+            strcpy(names[i], name);
+
+        // names[1] = "LEVEL1.PHD", names[2] = "LEVEL1.phd"
+        char *ext = strrchr(names[2], '.');
+        int extPos = ext ? int(ext - names[2]) : int(len);
+        for (int i = 0; i < int(len); i++) {
+            char c = name[i];
+            if (c >= 'a' && c <= 'z') c -= 'a' - 'A';
+            names[1][i] = c;
+            if (i < extPos) names[2][i] = c;
+        }
+
+        int dirsCount = hasPath ? 1 : int(sizeof(dirs) / sizeof(dirs[0]));
+
+        for (int d = 0; d < dirsCount; d++)
+            for (int i = 0; i < (hasPath ? 1 : 3); i++) {
+                sprintf(dst, "%s%s", dirs[d], names[i]);
+                if (Stream::existsContent(dst))
+                    return true;
+            }
+
+        strcpy(dst, name);
+        return false;
+    }
+
     void init(const char *lvlName = NULL) {
         #ifdef DEBUG_RENDER
             Debug::init();
@@ -192,8 +233,8 @@ namespace Game {
         TR::Version version = TR::getGameVersion();
         if (!lvlName)
             TR::getGameLevelFile(fileName, version, TR::getTitleId(version));
-        else
-            strcpy(fileName, lvlName);
+        else if (!findLevelFile(lvlName, fileName))
+            LOG("level file not found: \"%s\"\n", lvlName);
 
         inventory = new Inventory();
 
