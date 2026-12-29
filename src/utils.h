@@ -1874,7 +1874,8 @@ private:
         }
 
     #ifdef _OS_LINUX
-        strcat(path, osFixFileName(name));
+        const char *fixedName = osFixFileName(name); // NULL if there's no such file
+        strcat(path, fixedName ? fixedName : name);
     #else
         strcat(path, name);
     #endif

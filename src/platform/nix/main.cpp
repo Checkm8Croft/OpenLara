@@ -402,6 +402,10 @@ void fsFree()
 const char* osFixFileName(const char* fileName)
 {
     int32 i;
+    // absolute paths are not part of the scanned file list
+    if (fileName[0] == '/' && access(fileName, F_OK) == 0)
+        return fileName;
+
     for (i = 0; i < gFilesCount; i++)
     {
         if (!strcasecmp(fileName, gFiles[i]))
@@ -547,13 +551,37 @@ int main(int argc, char **argv) {
 
     Core::defLang = checkLanguage();
 
+    int levelNameArg = argLevelName(argc, argv);
+    const char *lvlName = levelNameArg > 0 ? argv[levelNameArg] : NULL;
+
+    // the level may be stored next to the executable while it's launched from another directory
+    if (lvlName && (lvlName[0] == '/' || access(lvlName, F_OK) != 0)) {
+        char exePath[1024];
+        ssize_t len = readlink("/proc/self/exe", exePath, sizeof(exePath) - 1);
+        if (len > 0) {
+            exePath[len] = 0;
+            char *slash = strrchr(exePath, '/');
+            if (slash) {
+                *slash = 0;
+                if (chdir(exePath) != 0)
+                    LOG("can't open directory \"%s\"\n", exePath);
+            }
+        }
+    }
+
     fsInit();
+
+    char lvlPath[255];
+    if (lvlName && !Game::findLevelFile(lvlName, lvlPath)) {
+        LOG("level file not found: \"%s\"\n", lvlName);
+        fsFree();
+        return 1;
+    }
 
     joyInit();
     sndInit();
 
-    int levelNameArg = argLevelName(argc, argv);
-    Game::init(levelNameArg > 0 ? argv[levelNameArg] : NULL);
+    Game::init(lvlName);
 
     while (!Core::isQuit) {
         if (XPending(dpy)) {

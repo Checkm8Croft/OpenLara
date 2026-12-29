@@ -1,0 +1,6 @@
+## Checkm8Croft's Additions
+
+**Note that the changes added are AI generated**
+
+- TR2 Bar Mode
+- Add CLI Argument Helper: you can play a level by indicating a level by the CLI  -> `./OpenLara level2.phd`
