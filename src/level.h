@@ -834,7 +834,11 @@ struct Level : IGame {
         if (b.chance == 0 || randf() <= b.chance) {
             int   index  = b.index + rand() % b.flags.count;
             float volume = b.volume;
-            float pitch  = 1.0f + (b.flags.pitch ? ((randf() - 0.5f) * b.pitch) : 0.0f);
+            float pitch  = b.pitch;
+            if (b.flags.pitch) { // random variation around the sample pitch
+                float range = (level.version & (TR::VER_TR1 | TR::VER_TR2)) ? 0.2f : (12000.0f / 65536.0f);
+                pitch += (randf() - 0.5f) * range;
+            }
 
             if (level.version == TR::VER_TR2_PSX) // fix for 8 kHz VAG in PSX TR2
                 pitch *= 8000.0f / 11025.0f;

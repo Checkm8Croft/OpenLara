@@ -36,6 +36,8 @@
 #define SND_FADEOFF_DIST    (1024.0f * 8.0f)
 #define SND_LOWPASS_FREQ    0.2f
 #define SND_MAX_VOLUME      20
+#define SND_MIN_PITCH       0.1f
+#define SND_MAX_PITCH       2.125f // the mixer buffer is sized for it
 #define SND_PAN_FACTOR      0.7f
 #define SND_FACING_FACTOR   0.3f
 
@@ -1114,9 +1116,9 @@ namespace Sound {
     {
         PROFILE_CPU_TIMING(stats.render[music]);
 
-        int bufSize = count + count / 2 + 4;
+        int bufSize = int(count * SND_MAX_PITCH) + 4;
         if (!buffer) {
-            buffer = new Frame[bufSize]; // + 50% for pitch
+            buffer = new Frame[bufSize]; // extra frames for pitch
         }
 
         for (int i = 0; i < channelsCount; i++)
@@ -1297,6 +1299,7 @@ namespace Sound {
         OS_LOCK(lock);
 
         ASSERT(pitch >= 0.0f);
+        pitch = clamp(pitch, SND_MIN_PITCH, SND_MAX_PITCH);
         if (!stream) return NULL;
         if (volume > 0.001f) {
             if (pos && !(flags & (FLIPPED | UNFLIPPED | MUSIC)) && (flags & PAN)) {

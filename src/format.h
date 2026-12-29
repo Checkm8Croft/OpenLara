@@ -2861,7 +2861,7 @@ namespace TR {
         float  volume;
         float  chance;
         float  range;
-        float  pitch;
+        float  pitch; // playback rate, 1.0 is the original one
         uint16 index;
         union {
             struct { uint16 mode:2, count:4, unused:6, camera:1, pitch:1, gain:1, :1; };
@@ -3887,13 +3887,13 @@ namespace TR {
                     stream.read(v); s.volume = float(v) / 0x7FFF;
                     stream.read(v); s.chance = float(v) / 0xFFFF;
                     s.range = 8 * 1024;
-                    s.pitch = 0.2f;
+                    s.pitch = 1.0f;
                 } else {
                     uint8 v;
                     stream.read(v); s.volume = float(v) / 0xFF;
                     stream.read(v); s.range  = float(v) * 1024;
                     stream.read(v); s.chance = float(v) / 0xFF;
-                    stream.read(v); s.pitch  = float(v) / 0xFF;
+                    stream.read(v); s.pitch  = 1.0f + float(int8(v)) / 128.0f; // signed offset
                 }
 
                 stream.read(s.flags.value);
@@ -4627,7 +4627,7 @@ namespace TR {
                             s.volume      = float(stream.readBE16()) / 0x7FFF;
                             s.chance      = float(stream.readBE16()) / 0xFFFF;
                             s.range       = 8 * 1024;
-                            s.pitch       = 0.2f;
+                            s.pitch       = 1.0f;
                             s.flags.value = stream.readBE16();
                         }
                         break;

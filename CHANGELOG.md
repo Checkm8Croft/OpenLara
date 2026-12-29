@@ -4,3 +4,4 @@
 
 - TR2 Bar Mode
 - Add CLI Argument Helper: you can play a level by indicating a level by the CLI  -> `./OpenLara level2.phd`
+- Add support for pitched SFX
