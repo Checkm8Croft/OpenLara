@@ -8,6 +8,7 @@
 #include "enemy.h"
 #include "camera.h"
 #include "lara.h"
+#include "lara_twist.h"
 #include "objects.h"
 #include "inventory.h"
 #include "savegame.h"
@@ -969,6 +970,8 @@ struct Level : IGame {
             memset(&saveStats, 0, sizeof(saveStats));
             saveStats.level = level.id;
         }
+
+        LaraTwist::init(level);
 
         initTextures();
         mesh = new MeshBuilder(&level, atlasRooms);

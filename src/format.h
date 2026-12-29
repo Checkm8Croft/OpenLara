@@ -2896,6 +2896,7 @@ namespace TR {
         int32           meshOffsetsCount;
         int32           *meshOffsets;
 
+        bool            hasJumpTwist; // set by LaraTwist::init
         int32           animsCount;
         Animation       *anims;
 

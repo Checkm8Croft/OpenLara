@@ -2460,7 +2460,7 @@ struct Lara : Character {
             }
         }
 
-        if ((level->version & TR::VER_VERSION) > TR::VER_TR1) {
+        if (level->hasJumpTwist) {
             bool roll = (input & (FORTH | BACK)) == (FORTH | BACK);
 
             if ((state == STATE_FORWARD_JUMP && (roll || (input & BACK)  )) ||
@@ -2475,7 +2475,7 @@ struct Lara : Character {
                 if ((input & (JUMP | FORTH | WALK)) == (JUMP | FORTH | WALK)) return STATE_SWAN_DIVE;
             }
         } else
-            if (state != STATE_FALL && state != STATE_FALL_BACK && state != STATE_SWAN_DIVE && state != STATE_FAST_DIVE && state != STATE_REACH && state != STATE_UP_JUMP && state != STATE_BACK_JUMP && state != STATE_LEFT_JUMP && state != STATE_RIGHT_JUMP)
+            if (state != STATE_FALL && state != STATE_FALL_BACK && state != STATE_SWAN_DIVE && state != STATE_FAST_DIVE && state != STATE_REACH && state != STATE_UP_JUMP && state != STATE_BACK_JUMP && state != STATE_LEFT_JUMP && state != STATE_RIGHT_JUMP && state != STATE_ROLL_AIR)
                 return animation.setAnim(ANIM_FALL_FORTH);// (state == STATE_FAST_BACK || state == STATE_SLIDE_BACK || state == STATE_ROLL_2) ? ANIM_FALL_BACK :  ANIM_FALL_FORTH);
 
         if (state == STATE_SWAN_DIVE)
@@ -2576,13 +2576,18 @@ struct Lara : Character {
         if (checkClimb())
             return state;
 
-        if ( (input & (FORTH | BACK)) == (FORTH | BACK) && (animation.index == ANIM_STAND_NORMAL || state == STATE_RUN) )
+        bool jumpTwist = level->hasJumpTwist && (input & (FORTH | BACK | JUMP)) == (FORTH | BACK | JUMP);
+
+        if (!jumpTwist && (input & (FORTH | BACK)) == (FORTH | BACK) && (animation.index == ANIM_STAND_NORMAL || state == STATE_RUN) )
             return animation.setAnim(ANIM_STAND_ROLL_BEGIN);
 
         // ready to jump
         if (state == STATE_COMPRESS) {
             float   ext = angle.y;
-            switch (input & (RIGHT | LEFT | FORTH | BACK)) {
+            int     dir = input & (RIGHT | LEFT | FORTH | BACK);
+            if (jumpTwist)
+                dir &= ~BACK; // jump forward first, the twist starts in the air
+            switch (dir) {
                 case RIGHT         : res = STATE_RIGHT_JUMP;    ext +=  PI * 0.5f; break;
                 case LEFT          : res = STATE_LEFT_JUMP;     ext -=  PI * 0.5f; break;
                 case FORTH | LEFT  :
@@ -2735,7 +2740,7 @@ struct Lara : Character {
         if ((input == ACTION) && (state == STATE_TREAD) && emptyHands() && doPickUp())
             return state;
 
-        if (state == STATE_RUN || state == STATE_BACK || state == STATE_FAST_BACK || state == STATE_FORWARD_JUMP || state == STATE_UP_JUMP || state == STATE_BACK_JUMP || state == STATE_LEFT_JUMP || state == STATE_RIGHT_JUMP || state == STATE_FALL || state == STATE_REACH || state == STATE_SLIDE || state == STATE_SLIDE_BACK) {
+        if (state == STATE_RUN || state == STATE_BACK || state == STATE_FAST_BACK || state == STATE_FORWARD_JUMP || state == STATE_UP_JUMP || state == STATE_BACK_JUMP || state == STATE_LEFT_JUMP || state == STATE_RIGHT_JUMP || state == STATE_FALL || state == STATE_REACH || state == STATE_SLIDE || state == STATE_SLIDE_BACK || state == STATE_ROLL_AIR) {
             game->waterDrop(pos, 256.0f, 0.2f);
             waterSplash();
             pos.y += 100.0f;
