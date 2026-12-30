@@ -296,8 +296,13 @@ struct Enemy : Character {
             game->addEntity(TR::Entity::BLOOD, target->getRoomIndex(), getJoint(joint) * offset);
     }
 
+    // zone of the target, to be compared with the own one
+    virtual int getTargetZone() {
+        return target->zone;
+    }
+
     Mood getMoodFixed() {
-        bool inZone = zone == target->zone;
+        bool inZone = zone == getTargetZone();
 
         if (mood == MOOD_SLEEP || mood == MOOD_STALK)
             return inZone ? MOOD_ATTACK : (wound ? MOOD_ESCAPE : mood);
@@ -309,7 +314,7 @@ struct Enemy : Character {
     }
 
     Mood getMoodRandom() {
-        bool inZone = zone == target->zone;
+        bool inZone = zone == getTargetZone();
         bool brave  = rand() < (mood != MOOD_ESCAPE ? 0x7800 : 0x0100) && inZone;
             
         if (mood == MOOD_SLEEP || mood == MOOD_STALK) {
@@ -350,7 +355,7 @@ struct Enemy : Character {
 
         int targetBoxOld = targetBox;
 
-        bool inZone = zone == target->zone;
+        bool inZone = zone == getTargetZone();
 
         if (target->health <= 0.0f || !inZone)
             targetBox = TR::NO_BOX;
@@ -866,7 +871,7 @@ struct Gorilla : Enemy {
                     return nextState;
                 if (targetCanAttack && targetDist < GORILLA_DIST_ATTACK)
                     return STATE_ATTACK;
-                if (!(flags.unused & FLAG_ATTACK) && zone == target->zone && targetInView) {
+                if (!(flags.unused & FLAG_ATTACK) && zone == getTargetZone() && targetInView) {
                     int r = rand() % 512;
                     if (r < 120) return STATE_JUMP;
                     if (r < 240) return STATE_IDLE1;
@@ -1634,6 +1639,147 @@ struct Bat : Enemy {
 };
 
 
+#define CROW_DAMAGE          20
+#define CROW_HEALTH          15
+#define CROW_HEALTH_TR3      8
+#define CROW_RADIUS          204
+#define CROW_DIST_ATTACK     512
+#define CROW_TURN_SPEED      (DEG2RAD * 90)
+#define CROW_LIFT_SPEED      480.0f
+
+struct Crow : Enemy {
+
+    enum {
+        ANIM_DEATH    = 1,
+        ANIM_FLY      = 8,
+        ANIM_EAT      = 14,
+        ANIM_TAKE_OFF = 15,
+    };
+
+    enum {
+        STATE_NONE   ,
+        STATE_FLY    ,
+        STATE_STOP   ,
+        STATE_GLIDE  ,
+        STATE_FALL   ,
+        STATE_DEATH  ,
+        STATE_ATTACK ,
+        STATE_EAT    ,
+    };
+
+    Crow(IGame *game, int entity) : Enemy(game, entity, CROW_HEALTH, CROW_RADIUS, 0.0f, 0.25f) {
+        if (game->getLevel()->version & TR::VER_TR3)
+            health = CROW_HEALTH_TR3;
+        stand      = STAND_AIR;
+        flying     = true;
+        stepHeight =  20 * 1024;
+        dropHeight = -20 * 1024;
+        jointChest = -1;
+        jointHead  = -1;
+        nextState  = STATE_NONE;
+        updateZone();
+
+    // crows placed on the floor are eating, the other ones are already flying
+        float floor = getFloor();
+        if (box != TR::NO_BOX && fabsf(pos.y - floor) <= 256.0f) {
+            pos.y = floor;
+            animation.setAnim(ANIM_EAT);
+        } else
+            animation.setAnim(pos.y == floor ? ANIM_TAKE_OFF : ANIM_FLY);
+        state = animation.state;
+    }
+
+    // Lara's zone comes from the ground zones, look her box up in the fly ones
+    virtual int getTargetZone() {
+        return target->box != TR::NO_BOX ? getZones()[target->box] : -1;
+    }
+
+    float getFloor() {
+        TR::Level::FloorInfo info;
+        getFloorInfo(getRoomIndex(), pos, info);
+        return float(info.floor);
+    }
+
+    virtual int getStateAir() {
+        if (!think(false))
+            return state;
+
+        // horizontal distance: the crow flies at head height, above the target position
+        vec3 d = target->pos - pos;
+        bool attack = targetInView && SQR(d.x) + SQR(d.z) < SQR(CROW_DIST_ATTACK) && !targetDead;
+
+        switch (state) {
+            case STATE_FLY    :
+                flags.unused = 0;
+                if (nextState != STATE_NONE) {
+                    int res = nextState;
+                    nextState = STATE_NONE;
+                    return res;
+                }
+                if (mood == MOOD_SLEEP) return STATE_STOP;
+                return attack ? STATE_ATTACK : STATE_GLIDE;
+            case STATE_STOP   :
+            case STATE_EAT    :
+                if (mood != MOOD_SLEEP) return STATE_FLY;
+                break;
+            case STATE_GLIDE  :
+                if (mood == MOOD_SLEEP) {
+                    nextState = STATE_STOP;
+                    return STATE_FLY;
+                }
+                if (attack) return STATE_ATTACK;
+                break;
+            case STATE_ATTACK :
+                if (!flags.unused && collide(target)) {
+                    bite(14, vec3(2.0f, 10.0f, 60.0f), CROW_DAMAGE);
+                    flags.unused = 1;
+                }
+                break;
+        }
+
+        return state;
+    }
+
+    virtual int getStateDeath() {
+        if (state == STATE_DEATH)
+            return state;
+        if (state == STATE_FALL)
+            return pos.y >= getFloor() ? STATE_DEATH : state;
+        return animation.setAnim(ANIM_DEATH);
+    }
+
+    virtual void updatePosition() {
+        bool onFloor = state == STATE_STOP || state == STATE_EAT;
+
+        turn(false, onFloor ? 0.0f : CROW_TURN_SPEED);
+
+        if (!target)
+            target = (Character*)game->getLara(pos);
+
+        if (health > 0.0f) {
+            if (onFloor)
+                pos.y = getFloor();
+            else { // aim at Lara's head
+                float wy = waypoint.y - (target->stand != STAND_ONWATER ? 765.0f : 64.0f);
+                lift(wy - pos.y, CROW_LIFT_SPEED);
+            }
+        }
+
+        Enemy::updatePosition();
+    }
+
+    virtual void deactivate(bool removeFromList = false) {
+        if (health <= 0.0f) { // keep falling until the floor is reached
+            float floor = getFloor();
+            if (floor > pos.y)
+                return;
+            pos.y = floor;
+        }
+        Enemy::deactivate(removeFromList);
+    }
+};
+
+
 #define REX_DIST_BITE       1500
 #define REX_DIST_BITE_MAX   4096
 #define REX_DIST_WALK       5120
@@ -2070,7 +2216,7 @@ struct Mutant : Enemy {
         if (!think(true))
             return state;
 
-        if ((flags.unused & FLAG_FLY) && mood != MOOD_ESCAPE && zone == target->zone)
+        if ((flags.unused & FLAG_FLY) && mood != MOOD_ESCAPE && zone == getTargetZone())
             flags.unused &= ~FLAG_FLY;
 
         if (!(flags.unused & FLAG_FLY)) {

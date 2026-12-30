@@ -9,6 +9,7 @@
 #include "camera.h"
 #include "lara.h"
 #include "lara_twist.h"
+#include "gym.h"
 #include "objects.h"
 #include "inventory.h"
 #include "savegame.h"
@@ -70,6 +71,8 @@ struct Level : IGame {
     bool paused;
 
     TR::LevelID nextLevel;
+
+    Gym        gym;
 
     TR::Effect::Type effect;
     float      effectTimer;
@@ -704,6 +707,14 @@ struct Level : IGame {
     }
     
     virtual void setEffect(Controller *controller, TR::Effect::Type effect) {
+        Character *lara = (Character*)getLara(controller->pos);
+        int track;
+        if (gym.trigger(effect, level.version, lara->stand == Character::STAND_ONWATER, track)) {
+            if (track)
+                playTrack(track);
+            return;
+        }
+
         this->effect      = effect;
         this->effectTimer = 0.0f;
         this->effectIdx   = 0;
@@ -1265,6 +1276,7 @@ struct Level : IGame {
             case TR::Entity::MUTANT_EGG_BIG        : return new MutantEgg(this, index);
 
             case TR::Entity::ENEMY_DOG              : return new Dog(this, index);
+            case TR::Entity::ENEMY_CROW            : return new Crow(this, index);
             case TR::Entity::ENEMY_TIGER            : return new Tiger(this, index);
             case TR::Entity::ENEMY_GOON_MASK_1      :
             case TR::Entity::ENEMY_GOON_MASK_2      :
@@ -1287,7 +1299,6 @@ struct Level : IGame {
             case TR::Entity::UNUSED_23              :
             case TR::Entity::ENEMY_SPIDER           :
             case TR::Entity::ENEMY_SPIDER_GIANT     :
-            case TR::Entity::ENEMY_CROW             :
             case TR::Entity::ENEMY_MARCO            :
             case TR::Entity::ENEMY_GUARD_SPEAR        :
             case TR::Entity::ENEMY_GUARD_SPEAR_STATUE :
@@ -2307,6 +2318,7 @@ struct Level : IGame {
                 }
 
                 updateEffect();
+                gym.update();
 
                 Controller *c = Controller::first;
                 while (c) {
@@ -3460,6 +3472,8 @@ struct Level : IGame {
         UI::renderPickups();
 
         atlasGlyphs->bind(sDiffuse);
+        if (!inventory->active)
+            gym.render();
 
         Core::resetLights();
 

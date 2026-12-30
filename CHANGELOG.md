@@ -8,3 +8,5 @@
 - Add Lara Roll Jump
 - Add Tiger
 - Make Lara open/close doors/trapdoors when in DOZY
+- Implemented Assault Course Stages
+- Add Crow

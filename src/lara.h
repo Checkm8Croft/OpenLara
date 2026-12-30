@@ -4,6 +4,7 @@
 /*     Desine sperare qui hic intras     */
 /*****************************************/
 #include "character.h"
+#include "gym.h"
 #include "objects.h"
 #include "sprite.h"
 #include "enemy.h"
@@ -2271,6 +2272,8 @@ struct Lara : Character {
         if (needFlip) {
             game->flipMap();
             game->setEffect(this, effect);
+        } else if (effect >= Gym::FX_ASSAULT_RESET && effect <= Gym::FX_HINT_RESET && (level->version & (TR::VER_TR2 | TR::VER_TR3))) {
+            game->setEffect(this, effect); // the gym effects don't come with a flip map
         }
     }
 
