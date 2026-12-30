@@ -218,13 +218,13 @@ struct Enemy : Character {
         if (active && head  > -1) {
             animation.overrides[head] = animation.getJointRot(head);
             animation.overrideMask |=  (1 << head);
-        } else
+        } else if (head > -1)
             animation.overrideMask &= ~(1 << head);
 
         if (active && chest  > -1) {
             animation.overrides[chest] = animation.getJointRot(chest);
             animation.overrideMask |=  (1 << chest);
-        } else
+        } else if (chest > -1)
             animation.overrideMask &= ~(1 << chest);
     }
 
@@ -3257,12 +3257,14 @@ struct Dog : Enemy {
     }
 };
 
-#define TIGER_WALK           1120
 #define TIGER_ROAR           96
 #define TIGER_DIST_ATTACK_1  341
 #define TIGER_DIST_ATTACK_2  1536
 #define TIGER_DIST_ATTACK_3  1024
 #define TIGER_DAMAGE         100
+#define TIGER_DAMAGE_TR3     90
+#define TIGER_HEALTH         20
+#define TIGER_HEALTH_TR3     24
 #define TIGER_TURN_FAST      (DEG2RAD * 180)
 #define TIGER_TURN_SLOW      (DEG2RAD * 90)
 
@@ -3289,11 +3291,18 @@ struct Tiger : Enemy {
         STATE_ATTACK_3 ,
     };
 
-    Tiger(IGame *game, int entity) : Enemy(game, entity, 20, 341, 200.0f, 0.25f) {
+    Tiger(IGame *game, int entity) : Enemy(game, entity, TIGER_HEALTH, 341, 200.0f, 0.25f) {
+        if (game->getLevel()->version & TR::VER_TR3)
+            health = TIGER_HEALTH_TR3;
         dropHeight = -1024;
-        jointChest = -1;//21;
-        jointHead  = -1;//22;
+        jointChest = -1;
+        jointHead  = getModel()->mCount > 22 ? 22 : -1;
         nextState  = STATE_NONE;
+    }
+
+    // the thresholds are relative to the 15-bit random range of the original game
+    static int random() {
+        return rand() & 0x7FFF;
     }
 
     virtual int getStateGround() {
@@ -3305,27 +3314,24 @@ struct Tiger : Enemy {
 
         switch (state) {
             case STATE_STOP    :
+                flags.unused = 0; // a new attack can bite again
                 if (mood == MOOD_ESCAPE)
                     return STATE_RUN;
-                if (mood == MOOD_SLEEP) {
-                    int r = rand();
-                    if (r < TIGER_ROAR) return STATE_ROAR;
-                    if (r < TIGER_WALK) return STATE_WALK;
-                    return state;
-                }
+                if (mood == MOOD_SLEEP)
+                    return STATE_WALK;
                 if (targetInView && targetDist < TIGER_DIST_ATTACK_1)
                     return STATE_ATTACK_1;
                 if (targetInView && targetDist < TIGER_DIST_ATTACK_3)
                     return STATE_ATTACK_3;
                 if (nextState != STATE_NONE)
                     return nextState;
-                if (mood != MOOD_ATTACK && rand() < TIGER_ROAR)
+                if (mood != MOOD_ATTACK && random() < TIGER_ROAR)
                     return STATE_ROAR;
                 return STATE_RUN;
             case STATE_WALK     : 
                 if (mood == MOOD_ATTACK || mood == MOOD_ESCAPE)
                     return STATE_RUN;
-                if (rand() < TIGER_ROAR) {
+                if (random() < TIGER_ROAR) {
                     nextState = STATE_ROAR;
                     return STATE_STOP;
                 }
@@ -3344,7 +3350,7 @@ struct Tiger : Enemy {
                     else
                         return STATE_ATTACK_2;
                 }
-                if (mood != MOOD_ATTACK && rand() < TIGER_ROAR) {
+                if (mood != MOOD_ATTACK && random() < TIGER_ROAR) {
                     nextState = STATE_ROAR;
                     return STATE_STOP;
                 }
@@ -3354,7 +3360,8 @@ struct Tiger : Enemy {
             case STATE_ATTACK_2 :
             case STATE_ATTACK_3 :
                 if (flags.unused == 0 && (collide(target) & HIT_MASK)) {
-                    bite(26, vec3(19.0f, -13.0f, 3.0f), TIGER_DAMAGE);
+                    float damage = (level->version & TR::VER_TR3) ? TIGER_DAMAGE_TR3 : TIGER_DAMAGE;
+                    bite(26, vec3(19.0f, -13.0f, 3.0f), damage);
                     flags.unused = 1;
                 }
         }
