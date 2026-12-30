@@ -325,6 +325,7 @@ struct Lara : Character {
     float       hitTimer;
 
     bool        dozy;
+    float       dozyDoorTimer; // delay between two uses of the doors cheat
     bool        canJump;
 
     int32       networkInput;
@@ -510,6 +511,7 @@ struct Lara : Character {
         networkInput = -1;
 
         dozy    = false;
+        dozyDoorTimer = 0.0f;
         canJump = true;
 
         if (level->extra.laraSkin > -1)
@@ -3021,6 +3023,26 @@ struct Lara : Character {
         dozy = enable;
     }
 
+    // fly mode cheat: opens or closes the doors and trapdoors around Lara
+    void toggleNearestDoors() {
+        for (int i = 0; i < level->entitiesCount; i++) {
+            const TR::Entity &e = level->entities[i];
+
+            bool isTrapDoor = e.type == TR::Entity::TRAP_DOOR_1 || e.type == TR::Entity::TRAP_DOOR_2 || e.type == TR::Entity::TRAP_DOOR_3;
+            if (!e.controller || (!e.isDoor() && !isTrapDoor && e.type != TR::Entity::DRAWBRIDGE))
+                continue;
+
+            Controller *c = (Controller*)e.controller;
+            if ((c->pos - pos).length2() > SQR(2048.0f))
+                continue;
+
+            bool open = !c->isActive(false);
+            c->flags.active = (open != bool(c->flags.reverse)) ? TR::ACTIVE : 0;
+            c->timer = 0.0f;
+            c->activate();
+        }
+    }
+
     virtual int getInput() { // TODO: updateInput
         if (level->isCutsceneLevel()) return 0;
 
@@ -3056,6 +3078,10 @@ struct Lara : Character {
         if (Input::state[pid][cWalk])      input |= WALK;
         if (Input::state[pid][cAction])    input |= ACTION;
         if (Input::state[pid][cWeapon])    input |= WEAPON;
+        if (dozy && (input & WEAPON) && dozyDoorTimer <= 0.0f) {
+            dozyDoorTimer = 1.0f;
+            toggleNearestDoors();
+        }
         if (Input::state[pid][cLook] && canLookAt()) input = LOOK;
         //if (Input::state[pid][cStepRight]) input  = WALK  | RIGHT;
         //if (Input::state[pid][cStepLeft])  input  = WALK  | LEFT;
@@ -3255,6 +3281,9 @@ struct Lara : Character {
     }
 
     virtual void update() {
+        if (dozyDoorTimer > 0.0f)
+            dozyDoorTimer -= Core::deltaTime;
+
         if (Input::state[camera->cameraIndex][cLook] && Input::lastState[camera->cameraIndex] == cAction)
             camera->changeView(!camera->firstPerson);
 

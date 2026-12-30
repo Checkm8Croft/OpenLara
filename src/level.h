@@ -1191,7 +1191,8 @@ struct Level : IGame {
             case TR::Entity::DOOR_7                :
             case TR::Entity::DOOR_8                : return new Door(this, index);
             case TR::Entity::TRAP_DOOR_1           :
-            case TR::Entity::TRAP_DOOR_2           : return new TrapDoor(this, index);
+            case TR::Entity::TRAP_DOOR_2           :
+            case TR::Entity::TRAP_DOOR_3           : return new TrapDoor(this, index);
             case TR::Entity::BRIDGE_1              :
             case TR::Entity::BRIDGE_2              :
             case TR::Entity::BRIDGE_3              : return new Bridge(this, index);
