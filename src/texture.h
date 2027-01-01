@@ -672,10 +672,45 @@ struct Texture : GAPI::Texture {
         return (uint8*)data32;
     }
 
+#ifdef USE_WEBP
+    static uint8* LoadWEBP(Stream &stream, uint32 &width, uint32 &height) {
+        int size = stream.size - stream.pos;
+        uint8 *file = new uint8[size];
+        stream.raw(file, size);
+
+        int w = 0, h = 0;
+        uint8 *data = NULL;
+        if (WebPGetInfo(file, size, &w, &h)) {
+            data = new uint8[w * h * 4];
+            if (!WebPDecodeRGBAInto(file, size, data, w * h * 4, w * 4)) {
+                delete[] data;
+                data = NULL;
+            }
+        }
+        delete[] file;
+
+        if (!data) { // broken file, give a black picture
+            LOG("can't decode \"%s\"\n", stream.name);
+            w = h = 4;
+            data = new uint8[w * h * 4];
+            memset(data, 0, w * h * 4);
+        }
+
+        width  = w;
+        height = h;
+        return data;
+    }
+#endif
+
     static uint8* LoadDATA(Stream &stream, uint32 &width, uint32 &height) {
         uint32 magic;
         stream.read(magic);
         stream.seek(-4);
+
+    #ifdef USE_WEBP
+        if (magic == FOURCC("RIFF"))
+            return LoadWEBP(stream, width, height);
+    #endif
 
         #ifdef USE_INFLATE
             if (magic == 0x474E5089)

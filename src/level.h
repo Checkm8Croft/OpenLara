@@ -88,6 +88,39 @@ struct Level : IGame {
     mat4 mLightProj[2];
 
 // IGame implementation ========
+    // the secrets of a level are the ones of its triggers, in TR2 the dragons to pick up
+    void countSecrets() {
+        uint32 mask = 0;
+
+        if (level.version & TR::VER_TR2) {
+            for (int i = 0; i < level.entitiesBaseCount; i++) {
+                TR::Entity::Type type = level.entities[i].type;
+                if (type >= TR::Entity::SECRET_1 && type <= TR::Entity::SECRET_3)
+                    mask |= 1 << (type - TR::Entity::SECRET_1);
+            }
+        } else {
+            Controller *controller = (Controller*)players[0]; // "player" is set later
+            if (!controller) return;
+
+            for (int r = 0; r < level.roomsCount; r++) {
+                const TR::Room &room = level.rooms[r];
+                for (int i = 0; i < room.xSectors * room.zSectors; i++) {
+                    TR::Level::FloorInfo info;
+                    info.trigCmdCount = 0;
+                    controller->parseFloorData(info, room.sectors[i].floorIndex, 0, 0);
+                    for (int j = 0; j < info.trigCmdCount; j++)
+                        if (info.trigCmd[j].action == TR::Action::SECRET)
+                            mask |= 1 << info.trigCmd[j].args;
+                }
+            }
+        }
+
+        int count = 0;
+        for (; mask; mask >>= 1)
+            count += mask & 1;
+        TR::LEVEL_INFO[level.id].secrets = count;
+    }
+
     virtual void loadLevel(TR::LevelID id) {
         sndWater = sndTrack = NULL;
         Sound::stopAll();
@@ -103,9 +136,8 @@ struct Level : IGame {
     //        id = TR::LVL_TR1_TITLE;
     //    else
     //#endif
-        id = (level.isEnd() || level.isHome()) ? level.getTitleId() : TR::LevelID(level.id + 1);
-
-        TR::isGameEnded = level.isEnd();
+        id = TR::flow.getNext(level.version, level.id, TR::isGameEnded);
+        bool stats = TR::flow.hasStats(level.version, level.id);
 
         if (!level.isTitle() && loadSlot == -1) {
         // update statistics info for current level
@@ -115,7 +147,7 @@ struct Level : IGame {
             if (!TR::isCutsceneLevel(id) && !TR::isTitleLevel(id)) {
                 saveGame(id, false, false);
                 loadSlot  = getSaveSlot(id, false);
-                showStats = true;
+                showStats = stats;
             }
         }
         loadLevel(id);
@@ -169,7 +201,8 @@ struct Level : IGame {
                 if (!checkpoint) {
                     if (!TR::Entity::isCrossLevelItem(TR::Level::convFromInv(invItem->type)))
                         continue;
-                    if (TR::isEmptyLevel(id))
+                    const TR::GameFlow::Entry *next = TR::flow.get(level.version, id);
+                    if (next && next->removeWeapons)
                         continue;
                 }
 
@@ -974,6 +1007,8 @@ struct Level : IGame {
         underwaterFogParams = vec4(underwaterColor * 0.2f, 1.0f / (6 * 1024));
         levelFogParams      = TR::getFogParams(level.id);
 
+        TR::flow.applyNames(level.version);
+
         inventory->game = this;
 
         if (!level.isCutsceneLevel()) {
@@ -987,6 +1022,8 @@ struct Level : IGame {
         initTextures();
         mesh = new MeshBuilder(&level, atlasRooms);
         initEntities();
+        if (!level.isTitle() && !level.isCutsceneLevel())
+            countSecrets(); // needs the entities
 
         shadow[0] = shadow[1] = NULL;
         scaleTex     = NULL;
@@ -1804,7 +1841,7 @@ struct Level : IGame {
 
             for (int i = 0; i < level.tilesCount; i++) {
                 char buf[256];
-                sprintf(buf, "texture/%s_%d.png", TR::LEVEL_INFO[level.id].name, i);
+                sprintf(buf, "texture/%s_%d.png", TR::LEVEL_INFO[level.id].id, i);
                 if (Stream::exists(buf)) {
                     Stream stream(buf);
                     delete[] tiles[i].data;

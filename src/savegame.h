@@ -6,7 +6,7 @@
 #define MAX_FLIPMAP_COUNT     32
 #define MAX_TRACKS_COUNT      256
 
-#define SAVE_FILENAME       "savegame.dat"
+#define SAVE_FILENAME       TR::flow.getSaveName()
 #define SAVE_MAGIC          FOURCC("OLS2")
 
 enum SaveResult {

@@ -16,6 +16,9 @@
 ## Audio & SFX
 - Add support for pitched SFX
 
-## Misc
+## Engine
+- Implement dynamic gameflow with .ini files
 - Add CLI Argument Helper: you can play a level by indicating a level by the CLI  -> `./OpenLara level2.phd`
+
+## Lara's Home
 - Implemented Assault Course Stages

@@ -211,6 +211,22 @@ namespace Game {
 
         int dirsCount = hasPath ? 1 : int(sizeof(dirs) / sizeof(dirs[0]));
 
+        // the data folders of the games come first
+        TR::flow.readGameType();
+        for (int type = 1; type <= 4 && !hasPath; type++) {
+            char flowName[8];
+            sprintf(flowName, "tr%d", type);
+            if (*TR::flow.game ? type != TR::flow.gameType : !TR::GameFlow::exists(flowName))
+                continue;
+            TR::flow.require(type);
+            if (*TR::flow.dataFolder)
+                for (int i = 0; i < 3; i++) {
+                    sprintf(dst, "data/%s/%s", TR::flow.dataFolder, names[i]);
+                    if (Stream::existsContent(dst))
+                        return true;
+                }
+        }
+
         for (int d = 0; d < dirsCount; d++)
             for (int i = 0; i < (hasPath ? 1 : 3); i++) {
                 sprintf(dst, "%s%s", dirs[d], names[i]);

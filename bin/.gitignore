@@ -1,13 +1,19 @@
 *.phd
 *.tr2
 *.sfx
+*.tr4
+*.TR2
+*.pak
+*.webp
 *.ogg
 *.PSX
-*.PNG
+*.png
 *.PCX
 *.RAW
 *.zip
 *.txt
+*.ogg
+*.FMV
 
 FMV/
 audio/

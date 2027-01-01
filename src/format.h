@@ -3226,6 +3226,9 @@ namespace TR {
             }
         #endif
 
+            if (stream.name) // a renamed or unknown file gets the id given by the gameflow
+                id = flow.findByFile(version, stream.name, id);
+
             switch (version) {
                 case VER_TR1_PC   : loadTR1_PC  (stream); break;
                 case VER_TR1_PSX  : loadTR1_PSX (stream); break;

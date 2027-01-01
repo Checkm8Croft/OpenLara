@@ -253,136 +253,136 @@ namespace TR {
     };
 
     struct LevelInfo {
-        const char *name;
+        const char *id;       // name used by the gameflow files
         StringID   title;
         uint8      track;
-        uint8      secrets;
+        uint8      secrets;   // counted when the level is loaded
     } LEVEL_INFO[LVL_MAX] = {
-        { ""          , STR_EMPTY         , TRACK_TR1_CAVES     , 0 },
+        { ""          , STR_EMPTY           , TRACK_TR1_CAVES },
     // TR1
-        { "TITLE"     , STR_EMPTY         , TRACK_TR1_TITLE     , 0 },
-        { "GYM"       , STR_TR1_GYM       , NO_TRACK            , 0 },
-        { "LEVEL1"    , STR_TR1_LEVEL1    , TRACK_TR1_CAVES     , 3 },
-        { "LEVEL2"    , STR_TR1_LEVEL2    , TRACK_TR1_CAVES     , 3 },
-        { "LEVEL3A"   , STR_TR1_LEVEL3A   , TRACK_TR1_CAVES     , 5 },
-        { "LEVEL3B"   , STR_TR1_LEVEL3B   , TRACK_TR1_CAVES     , 3 },
-        { "CUT1"      , STR_EMPTY         , TRACK_TR1_CUT_1     , 0 },
-        { "LEVEL4"    , STR_TR1_LEVEL4    , TRACK_TR1_WIND      , 4 },
-        { "LEVEL5"    , STR_TR1_LEVEL5    , TRACK_TR1_WIND      , 3 },
-        { "LEVEL6"    , STR_TR1_LEVEL6    , TRACK_TR1_WIND      , 3 },
-        { "LEVEL7A"   , STR_TR1_LEVEL7A   , TRACK_TR1_CISTERN   , 3 },
-        { "LEVEL7B"   , STR_TR1_LEVEL7B   , TRACK_TR1_CISTERN   , 2 },
-        { "CUT2"      , STR_EMPTY         , TRACK_TR1_CUT_2     , 0 },
-        { "LEVEL8A"   , STR_TR1_LEVEL8A   , TRACK_TR1_WIND      , 3 },
-        { "LEVEL8B"   , STR_TR1_LEVEL8B   , TRACK_TR1_WIND      , 3 },
-        { "LEVEL8C"   , STR_TR1_LEVEL8C   , TRACK_TR1_WIND      , 1 },
-        { "LEVEL10A"  , STR_TR1_LEVEL10A  , TRACK_TR1_CISTERN   , 3 },
-        { "CUT3"      , STR_EMPTY         , TRACK_TR1_CUT_3     , 0 },
-        { "LEVEL10B"  , STR_TR1_LEVEL10B  , TRACK_TR1_PYRAMID   , 3 },
-        { "CUT4"      , STR_EMPTY         , TRACK_TR1_CUT_4     , 0 },
-        { "LEVEL10C"  , STR_TR1_LEVEL10C  , TRACK_TR1_PYRAMID   , 3 },
-        { "EGYPT"     , STR_TR1_EGYPT     , TRACK_TR1_WIND      , 3 },
-        { "CAT"       , STR_TR1_CAT       , TRACK_TR1_WIND      , 4 },
-        { "END"       , STR_TR1_END       , TRACK_TR1_WIND      , 2 },
-        { "END2"      , STR_TR1_END2      , TRACK_TR1_WIND      , 1 },
+        { "TITLE"     , STR_EMPTY            },
+        { "GYM"       , STR_TR1_GYM          },
+        { "LEVEL1"    , STR_TR1_LEVEL1       },
+        { "LEVEL2"    , STR_TR1_LEVEL2       },
+        { "LEVEL3A"   , STR_TR1_LEVEL3A      },
+        { "LEVEL3B"   , STR_TR1_LEVEL3B      },
+        { "CUT1"      , STR_EMPTY            },
+        { "LEVEL4"    , STR_TR1_LEVEL4       },
+        { "LEVEL5"    , STR_TR1_LEVEL5       },
+        { "LEVEL6"    , STR_TR1_LEVEL6       },
+        { "LEVEL7A"   , STR_TR1_LEVEL7A      },
+        { "LEVEL7B"   , STR_TR1_LEVEL7B      },
+        { "CUT2"      , STR_EMPTY            },
+        { "LEVEL8A"   , STR_TR1_LEVEL8A      },
+        { "LEVEL8B"   , STR_TR1_LEVEL8B      },
+        { "LEVEL8C"   , STR_TR1_LEVEL8C      },
+        { "LEVEL10A"  , STR_TR1_LEVEL10A     },
+        { "CUT3"      , STR_EMPTY            },
+        { "LEVEL10B"  , STR_TR1_LEVEL10B     },
+        { "CUT4"      , STR_EMPTY            },
+        { "LEVEL10C"  , STR_TR1_LEVEL10C     },
+        { "EGYPT"     , STR_TR1_EGYPT        },
+        { "CAT"       , STR_TR1_CAT          },
+        { "END"       , STR_TR1_END          },
+        { "END2"      , STR_TR1_END2         },
     // TR2
-        { "TITLE"     , STR_EMPTY         , TRACK_TR2_TITLE     , 0 },
-        { "ASSAULT"   , STR_TR2_ASSAULT   , NO_TRACK            , 0 },
-        { "WALL"      , STR_TR2_WALL      , TRACK_TR2_CHINA_1   , 3 },
-        { "CUT1"      , STR_EMPTY         , TRACK_TR2_CUT_1     , 0 },
-        { "BOAT"      , STR_TR2_BOAT      , NO_TRACK            , 3 },
-        { "VENICE"    , STR_TR2_VENICE    , NO_TRACK            , 3 },
-        { "OPERA"     , STR_TR2_OPERA     , TRACK_TR2_ITALY     , 3 },
-        { "CUT2"      , STR_EMPTY         , TRACK_TR2_CUT_2     , 0 },
-        { "RIG"       , STR_TR2_RIG       , TRACK_TR2_RIG       , 3 },
-        { "PLATFORM"  , STR_TR2_PLATFORM  , TRACK_TR2_RIG       , 3 },
-        { "CUT3"      , STR_EMPTY         , TRACK_TR2_CUT_3     , 0 },
-        { "UNWATER"   , STR_TR2_UNWATER   , TRACK_TR2_UNWATER_1 , 3 },
-        { "KEEL"      , STR_TR2_KEEL      , TRACK_TR2_UNWATER_2 , 3 },
-        { "LIVING"    , STR_TR2_LIVING    , TRACK_TR2_UNWATER_1 , 3 },
-        { "DECK"      , STR_TR2_DECK      , TRACK_TR2_UNWATER_2 , 3 },
-        { "SKIDOO"    , STR_TR2_SKIDOO    , TRACK_TR2_TIBET_1   , 3 },
-        { "MONASTRY"  , STR_TR2_MONASTRY  , NO_TRACK            , 3 },
-        { "CATACOMB"  , STR_TR2_CATACOMB  , TRACK_TR2_TIBET_2   , 3 },
-        { "ICECAVE"   , STR_TR2_ICECAVE   , TRACK_TR2_TIBET_2   , 3 },
-        { "EMPRTOMB"  , STR_TR2_EMPRTOMB  , TRACK_TR2_CHINA_2   , 3 },
-        { "CUT4"      , STR_EMPTY         , TRACK_TR2_CUT_4     , 0 },
-        { "FLOATING"  , STR_TR2_FLOATING  , TRACK_TR2_CHINA_2   , 3 },
-        { "XIAN"      , STR_TR2_XIAN      , TRACK_TR2_CHINA_2   , 3 },
-        { "HOUSE"     , STR_TR2_HOUSE     , NO_TRACK            , 3 },
+        { "TITLE"     , STR_EMPTY            },
+        { "ASSAULT"   , STR_TR2_ASSAULT      },
+        { "WALL"      , STR_TR2_WALL         },
+        { "CUT1"      , STR_EMPTY            },
+        { "BOAT"      , STR_TR2_BOAT         },
+        { "VENICE"    , STR_TR2_VENICE       },
+        { "OPERA"     , STR_TR2_OPERA        },
+        { "CUT2"      , STR_EMPTY            },
+        { "RIG"       , STR_TR2_RIG          },
+        { "PLATFORM"  , STR_TR2_PLATFORM     },
+        { "CUT3"      , STR_EMPTY            },
+        { "UNWATER"   , STR_TR2_UNWATER      },
+        { "KEEL"      , STR_TR2_KEEL         },
+        { "LIVING"    , STR_TR2_LIVING       },
+        { "DECK"      , STR_TR2_DECK         },
+        { "SKIDOO"    , STR_TR2_SKIDOO       },
+        { "MONASTRY"  , STR_TR2_MONASTRY     },
+        { "CATACOMB"  , STR_TR2_CATACOMB     },
+        { "ICECAVE"   , STR_TR2_ICECAVE      },
+        { "EMPRTOMB"  , STR_TR2_EMPRTOMB     },
+        { "CUT4"      , STR_EMPTY            },
+        { "FLOATING"  , STR_TR2_FLOATING     },
+        { "XIAN"      , STR_TR2_XIAN         },
+        { "HOUSE"     , STR_TR2_HOUSE        },
     // TR3
-        { "TITLE"     , STR_EMPTY         , TRACK_TR3_TITLE     , 0 },
-        { "HOUSE"     , STR_TR3_HOUSE     , NO_TRACK            , 3 },
-        { "JUNGLE"    , STR_TR3_JUNGLE    , TRACK_TR3_INDIA_1   , 3 },
-        { "CUT6"      , STR_EMPTY         , TRACK_TR3_CUT_6     , 0 },
-        { "TEMPLE"    , STR_TR3_TEMPLE    , TRACK_TR3_INDIA_1   , 3 },
-        { "CUT9"      , STR_EMPTY         , TRACK_TR3_CUT_9     , 0 },
-        { "QUADCHAS"  , STR_TR3_QUADCHAS  , TRACK_TR3_INDIA_1   , 3 },
-        { "TONYBOSS"  , STR_TR3_TONYBOSS  , TRACK_TR3_INDIA_2   , 3 },
-        { "SHORE"     , STR_TR3_SHORE     , TRACK_TR3_SOUTH_1   , 3 },
-        { "CUT1"      , STR_EMPTY         , TRACK_TR3_CUT_1     , 0 },
-        { "CRASH"     , STR_TR3_CRASH     , TRACK_TR3_SOUTH_2   , 3 },
-        { "CUT4"      , STR_EMPTY         , TRACK_TR3_CUT_4     , 0 },
-        { "RAPIDS"    , STR_TR3_RAPIDS    , TRACK_TR3_SOUTH_3   , 3 },
-        { "TRIBOSS"   , STR_TR3_TRIBOSS   , TRACK_TR3_CAVES     , 3 },
-        { "ROOFS"     , STR_TR3_ROOFS     , TRACK_TR3_LONDON_1  , 3 },
-        { "CUT2"      , STR_EMPTY         , TRACK_TR3_CUT_2     , 0 },
-        { "SEWER"     , STR_TR3_SEWER     , TRACK_TR3_LONDON_2  , 3 },
-        { "CUT5"      , STR_EMPTY         , TRACK_TR3_CUT_5     , 0 },
-        { "TOWER"     , STR_TR3_TOWER     , TRACK_TR3_LONDON_3  , 3 },
-        { "CUT11"     , STR_EMPTY         , TRACK_TR3_CUT_11    , 0 },
-        { "OFFICE"    , STR_TR3_OFFICE    , TRACK_TR3_LONDON_4  , 3 },
-        { "NEVADA"    , STR_TR3_NEVADA    , TRACK_TR3_NEVADA_1  , 3 },
-        { "CUT7"      , STR_EMPTY         , TRACK_TR3_CUT_7     , 0 },
-        { "COMPOUND"  , STR_TR3_COMPOUND  , TRACK_TR3_NEVADA_2  , 3 },
-        { "CUT8"      , STR_EMPTY         , TRACK_TR3_CUT_8     , 0 },
-        { "AREA51"    , STR_TR3_AREA51    , TRACK_TR3_NEVADA_2  , 3 },
-        { "ANTARC"    , STR_TR3_ANTARC    , TRACK_TR3_ANTARC_1  , 3 },
-        { "CUT3"      , STR_EMPTY         , TRACK_TR3_CUT_3     , 0 },
-        { "MINES"     , STR_TR3_MINES     , TRACK_TR3_ANTARC_2  , 3 },
-        { "CITY"      , STR_TR3_CITY      , TRACK_TR3_ANTARC_3  , 3 },
-        { "CUT12"     , STR_EMPTY         , TRACK_TR3_CUT_12    , 0 },
-        { "CHAMBER"   , STR_TR3_CHAMBER   , TRACK_TR3_ANTARC_3  , 3 },
-        { "STPAUL"    , STR_TR3_STPAUL    , TRACK_TR3_CAVES     , 3 },
+        { "TITLE"     , STR_EMPTY            },
+        { "HOUSE"     , STR_TR3_HOUSE        },
+        { "JUNGLE"    , STR_TR3_JUNGLE       },
+        { "CUT6"      , STR_EMPTY            },
+        { "TEMPLE"    , STR_TR3_TEMPLE       },
+        { "CUT9"      , STR_EMPTY            },
+        { "QUADCHAS"  , STR_TR3_QUADCHAS     },
+        { "TONYBOSS"  , STR_TR3_TONYBOSS     },
+        { "SHORE"     , STR_TR3_SHORE        },
+        { "CUT1"      , STR_EMPTY            },
+        { "CRASH"     , STR_TR3_CRASH        },
+        { "CUT4"      , STR_EMPTY            },
+        { "RAPIDS"    , STR_TR3_RAPIDS       },
+        { "TRIBOSS"   , STR_TR3_TRIBOSS      },
+        { "ROOFS"     , STR_TR3_ROOFS        },
+        { "CUT2"      , STR_EMPTY            },
+        { "SEWER"     , STR_TR3_SEWER        },
+        { "CUT5"      , STR_EMPTY            },
+        { "TOWER"     , STR_TR3_TOWER        },
+        { "CUT11"     , STR_EMPTY            },
+        { "OFFICE"    , STR_TR3_OFFICE       },
+        { "NEVADA"    , STR_TR3_NEVADA       },
+        { "CUT7"      , STR_EMPTY            },
+        { "COMPOUND"  , STR_TR3_COMPOUND     },
+        { "CUT8"      , STR_EMPTY            },
+        { "AREA51"    , STR_TR3_AREA51       },
+        { "ANTARC"    , STR_TR3_ANTARC       },
+        { "CUT3"      , STR_EMPTY            },
+        { "MINES"     , STR_TR3_MINES        },
+        { "CITY"      , STR_TR3_CITY         },
+        { "CUT12"     , STR_EMPTY            },
+        { "CHAMBER"   , STR_TR3_CHAMBER      },
+        { "STPAUL"    , STR_TR3_STPAUL       },
     // TR4
-        { "title"     , STR_UNKNOWN       , TRACK_TR4_TITLE     , 0 },
-        { "angkor1"   , STR_UNKNOWN       , TRACK_TR4_OUT_DAY   , 0 },
-        { "ang_race"  , STR_UNKNOWN       , TRACK_TR4_OUT_DAY   , 0 },
-        { "settomb1"  , STR_UNKNOWN       , TRACK_TR4_IN_DARK   , 0 },
-        { "settomb2"  , STR_UNKNOWN       , TRACK_TR4_IN_DARK   , 0 },
-        { "jeepchas"  , STR_UNKNOWN       , TRACK_TR4_OUT_DAY   , 0 },
-        { "jeepchs2"  , STR_UNKNOWN       , TRACK_TR4_JEEP      , 0 },
-        { "karnak1"   , STR_UNKNOWN       , TRACK_TR4_OUT_DAY   , 0 },
-        { "hall"      , STR_UNKNOWN       , TRACK_TR4_OUT_DAY   , 0 },
-        { "lake"      , STR_UNKNOWN       , TRACK_TR4_OUT_DAY   , 0 },
-        { "semer"     , STR_UNKNOWN       , TRACK_TR4_IN_DARK   , 0 },
-        { "semer2"    , STR_UNKNOWN       , TRACK_TR4_IN_DARK   , 0 },
-        { "train"     , STR_UNKNOWN       , TRACK_TR4_TRAIN     , 0 },
-        { "alexhub"   , STR_UNKNOWN       , TRACK_TR4_OUT_DAY   , 0 },
-        { "alexhub2"  , STR_UNKNOWN       , TRACK_TR4_COASTAL   , 0 },
-        { "palaces"   , STR_UNKNOWN       , TRACK_TR4_IN_DARK   , 0 },
-        { "palaces2"  , STR_UNKNOWN       , TRACK_TR4_IN_DARK   , 0 },
-        { "csplit1"   , STR_UNKNOWN       , TRACK_TR4_IN_DRIPS  , 0 },
-        { "csplit2"   , STR_UNKNOWN       , TRACK_TR4_IN_DRIPS  , 0 },
-        { "library"   , STR_UNKNOWN       , TRACK_TR4_IN_DRIPS  , 0 },
-        { "libend"    , STR_UNKNOWN       , TRACK_TR4_WEIRD1    , 0 },
-        { "bikebit"   , STR_UNKNOWN       , TRACK_TR4_BATTLE    , 0 },
-        { "nutrench"  , STR_UNKNOWN       , TRACK_TR4_BATTLE    , 0 },
-        { "cortyard"  , STR_UNKNOWN       , TRACK_TR4_BATTLE    , 0 },
-        { "lowstrt"   , STR_UNKNOWN       , TRACK_TR4_BATTLE    , 0 },
-        { "highstrt"  , STR_UNKNOWN       , TRACK_TR4_BATTLE    , 0 },
-        { "citnew"    , STR_UNKNOWN       , TRACK_TR4_BATTLE    , 0 },
-        { "joby1a"    , STR_UNKNOWN       , TRACK_TR4_OUT_NIGHT , 0 },
-        { "joby1b"    , STR_UNKNOWN       , TRACK_TR4_IN_DARK   , 0 },
-        { "joby2"     , STR_UNKNOWN       , TRACK_TR4_IN_DARK   , 0 },
-        { "joby3a"    , STR_UNKNOWN       , TRACK_TR4_OUT_NIGHT , 0 },
-        { "joby3b"    , STR_UNKNOWN       , TRACK_TR4_IN_DARK   , 0 },
-        { "joby4a"    , STR_UNKNOWN       , TRACK_TR4_OUT_NIGHT , 0 },
-        { "joby4b"    , STR_UNKNOWN       , TRACK_TR4_IN_DARK   , 0 },
-        { "joby4c"    , STR_UNKNOWN       , TRACK_TR4_OUT_NIGHT , 0 },
-        { "joby5a"    , STR_UNKNOWN       , TRACK_TR4_IN_DARK   , 0 },
-        { "joby5b"    , STR_UNKNOWN       , TRACK_TR4_BOSS      , 0 },
-        { "joby5c"    , STR_UNKNOWN       , TRACK_TR4_IN_DRIPS  , 0 },
+        { "title"     , STR_UNKNOWN          },
+        { "angkor1"   , STR_UNKNOWN          },
+        { "ang_race"  , STR_UNKNOWN          },
+        { "settomb1"  , STR_UNKNOWN          },
+        { "settomb2"  , STR_UNKNOWN          },
+        { "jeepchas"  , STR_UNKNOWN          },
+        { "jeepchs2"  , STR_UNKNOWN          },
+        { "karnak1"   , STR_UNKNOWN          },
+        { "hall"      , STR_UNKNOWN          },
+        { "lake"      , STR_UNKNOWN          },
+        { "semer"     , STR_UNKNOWN          },
+        { "semer2"    , STR_UNKNOWN          },
+        { "train"     , STR_UNKNOWN          },
+        { "alexhub"   , STR_UNKNOWN          },
+        { "alexhub2"  , STR_UNKNOWN          },
+        { "palaces"   , STR_UNKNOWN          },
+        { "palaces2"  , STR_UNKNOWN          },
+        { "csplit1"   , STR_UNKNOWN          },
+        { "csplit2"   , STR_UNKNOWN          },
+        { "library"   , STR_UNKNOWN          },
+        { "libend"    , STR_UNKNOWN          },
+        { "bikebit"   , STR_UNKNOWN          },
+        { "nutrench"  , STR_UNKNOWN          },
+        { "cortyard"  , STR_UNKNOWN          },
+        { "lowstrt"   , STR_UNKNOWN          },
+        { "highstrt"  , STR_UNKNOWN          },
+        { "citnew"    , STR_UNKNOWN          },
+        { "joby1a"    , STR_UNKNOWN          },
+        { "joby1b"    , STR_UNKNOWN          },
+        { "joby2"     , STR_UNKNOWN          },
+        { "joby3a"    , STR_UNKNOWN          },
+        { "joby3b"    , STR_UNKNOWN          },
+        { "joby4a"    , STR_UNKNOWN          },
+        { "joby4b"    , STR_UNKNOWN          },
+        { "joby4c"    , STR_UNKNOWN          },
+        { "joby5a"    , STR_UNKNOWN          },
+        { "joby5b"    , STR_UNKNOWN          },
+        { "joby5c"    , STR_UNKNOWN          },
     };
 
     static const char* TRACK_LIST_TR4[] = {
@@ -941,88 +941,32 @@ namespace TR {
             case 4398142 : return LVL_TR4_JOBY5C;
         }
 
-        if (name) {
-            // skip directory path
-            int start = 0;
-            for (int i = int(strlen(name)) - 1; i >= 0; i--)
-                if (name[i] == '/' || name[i] == '\\') {
-                    start = i + 1;
-                    break;
-                }
-            // skip file extension
-            char buf[255];
-            strcpy(buf, name + start);
-            char *ext = NULL;
-            for (int i = 0; i < int(strlen(buf)); i++)
-                if (buf[i] == '.') {
-                    buf[i] = 0;
-                    ext = buf + i + 1;
-                    break;
-                }
-            // compare with standard levels
-            // TODO: fix TITLE (2-3), HOUSE (3), CUTx (2-3)
-            for (int i = 0; i < LVL_MAX; i++)
-                if (!strcmp(buf, LEVEL_INFO[i].name)) {
-                    LevelID id = LevelID(i);
-                    if (ext) {
-                        version = getGameVersionByLevel(id);
-                        if (!strcmp("PSX", ext)) {
-                            version = Version(version | VER_PSX);
-                        } else if (!strcmp("SAT", ext)) {
-                            version = Version(version | VER_SAT);
-                        } else {
-                            version = Version(version | VER_PC);
-                        }
-                    }
-                    return id;
-                }
-        }
-
-        return LVL_CUSTOM;
+        // unknown sizes: the gameflow gives the id by file name (see format.h)
+return LVL_CUSTOM;
     }
 
+    bool isCutsceneLevel(LevelID id);
+
+    #include "flow.h"
+
     LevelID getTitleId(Version version) {
-        switch (version & VER_VERSION) {
-            case VER_TR1 : return LVL_TR1_TITLE;
-            case VER_TR2 : return LVL_TR2_TITLE;
-            case VER_TR3 : return LVL_TR3_TITLE;
-            case VER_TR4 : return LVL_TR4_TITLE;
-        }
-        return LVL_TR1_TITLE;
-        ASSERT(false);
+        flow.require(version);
+        return flow.idOf(flow.title);
     }
 
     LevelID getHomeId(Version version) {
-        switch (version & VER_VERSION) {
-            case VER_TR1 : return LVL_TR1_GYM;
-            case VER_TR2 : return LVL_TR2_ASSAULT;
-            case VER_TR3 : return LVL_TR3_HOUSE;
-            case VER_TR4 : return LVL_MAX;
-        }
-        ASSERT(false);
-        return LVL_MAX;
+        flow.require(version);
+        return flow.home == -1 ? LVL_MAX : flow.idOf(flow.home);
     }
 
     LevelID getStartId(Version version) {
-        switch (version & VER_VERSION) {
-            case VER_TR1 : return LVL_TR1_1;
-            case VER_TR2 : return LVL_TR2_WALL;
-            case VER_TR3 : return LVL_TR3_JUNGLE;
-            case VER_TR4 : return LVL_TR4_ANGKOR1;
-        }
-        ASSERT(false);
-        return LVL_MAX;
+        flow.require(version);
+        return flow.idOf(flow.start);
     }
 
     LevelID getEndId(Version version) {
-        switch (version & VER_VERSION) {
-            case VER_TR1 : return LVL_TR1_10C;
-            case VER_TR2 : return LVL_TR2_HOUSE;
-            case VER_TR3 : return LVL_TR3_CHAMBER;
-            case VER_TR4 : return LVL_TR4_JOBY5C;
-        }
-        ASSERT(false);
-        return LVL_MAX;
+        flow.require(version);
+        return flow.idOf(flow.last);
     }
 
     bool isCutsceneLevel(LevelID id) {
@@ -1040,117 +984,68 @@ namespace TR {
                id == LVL_TR4_TITLE;
     }
 
-    bool isEmptyLevel(LevelID id) {
-        return id == TR::LVL_TR1_10A || id == TR::LVL_TR2_RIG || id == TR::LVL_TR3_COMPOUND;
+    // platform of the files of a game, found looking for its title or first level
+    Version detectGameVersion(int type) {
+        flow.require(type);
+
+        char path[255];
+        if (!flow.findFile(path, flow.entries[flow.title], VER_UNKNOWN) &&
+            !flow.findFile(path, flow.entries[flow.start], VER_UNKNOWN))
+            return VER_UNKNOWN;
+
+        useEasyStart = strncmp(path, "level/", 6) != 0;
+
+        const char *ext = strrchr(path, '.');
+        int platform = ext && GameFlow::equal(ext, ".PSX") ? VER_PSX : (ext && GameFlow::equal(ext, ".SAT") ? VER_SAT : VER_PC);
+        return Version(GameFlow::versionOf(type) | platform);
     }
 
     Version getGameVersion() {
         useEasyStart = true;
-        if (Stream::existsContent("DATA/GYM.PHD") || Stream::existsContent("GYM.PHD"))
-            return VER_TR1_PC;
-        if (Stream::existsContent("PSXDATA/GYM.PSX"))
-            return VER_TR1_PSX;
-        if (Stream::existsContent("DATA/GYM.SAT"))
-            return VER_TR1_SAT;
 
-        if (Stream::existsContent("data/ASSAULT.TR2") || Stream::existsContent("assault.TR2"))
-            return VER_TR2_PC;
-        if (Stream::existsContent("DATA/ASSAULT.PSX"))
-            return VER_TR2_PSX;
+        flow.readGameType();
+        if (*flow.game) {
+            Version version = detectGameVersion(flow.gameType);
+            return version != VER_UNKNOWN ? version : Version(GameFlow::versionOf(flow.gameType) | VER_PC);
+        }
 
-        if (Stream::existsContent("data/JUNGLE.TR2"))
-            return VER_TR3_PC;
-
-        if (Stream::existsContent("DATA/JUNGLE.PSX"))
-            return VER_TR3_PSX;
-
-        if (Stream::existsContent("data/angkor1.tr4"))
-            return VER_TR4_PC;
+        for (int type = 1; type <= 4; type++) {
+            char name[8];
+            sprintf(name, "tr%d", type);
+            if (!GameFlow::exists(name))
+                continue;
+            Version version = detectGameVersion(type);
+            if (version != VER_UNKNOWN)
+                return version;
+        }
 
         useEasyStart = false;
         return VER_UNKNOWN;
     }
 
     void getGameLevelFile(char *dst, Version version, LevelID id) {
-        if (useEasyStart) {
-            switch (version) {
-                case VER_TR1_PC  :
-                    sprintf(dst, "DATA/%s.PHD", LEVEL_INFO[id].name);
-                    if (Stream::existsContent(dst)) break;
-                    sprintf(dst, "%s.PHD", LEVEL_INFO[id].name);
-                    break;
-                case VER_TR1_PSX : sprintf(dst, "PSXDATA/%s.PSX", LEVEL_INFO[id].name); break;
-                case VER_TR1_SAT : sprintf(dst, "DATA/%s.SAT",    LEVEL_INFO[id].name); break;
-                case VER_TR2_PC  : {
-                    sprintf(dst, "DATA/%s.TR2", LEVEL_INFO[id].name);
-                    if (Stream::existsContent(dst)) break;
-                    strcpy(dst, LEVEL_INFO[id].name);
-                    StrUtils::toLower(dst);
-                    strcat(dst, ".TR2");
-                    break;
-                }
-                case VER_TR2_PSX : sprintf(dst, "DATA/%s.PSX", LEVEL_INFO[id].name); break;
-                case VER_TR3_PC  : sprintf(dst, isCutsceneLevel(id) ? "cuts/%s.TR2" : "data/%s.TR2", LEVEL_INFO[id].name); break;
-                case VER_TR3_PSX : sprintf(dst, isCutsceneLevel(id) ? "CUTS/%s.PSX" : "DATA/%s.PSX", LEVEL_INFO[id].name); break;
-                case VER_TR4_PC  : sprintf(dst, "DATA/%s.tr4", LEVEL_INFO[id].name); break;
-                default          : ASSERT(false);
-            }
-        } else {
-            strcpy(dst, "level/");
-            if ((version & VER_TR1) || version == VER_UNKNOWN) strcat(dst, "1/");
-            if (version & VER_TR2) strcat(dst, "2/");
-            if (version & VER_TR3) strcat(dst, "3/");
-            strcat(dst, LEVEL_INFO[id].name);
-
-            #ifdef _OS_WEB
-                 strcat(dst, ".PSX");
-            #else
-                switch (version) {
-                    case VER_TR1_PC  : strcat(dst, ".PHD"); break;
-                    case VER_TR2_PC  :
-                    case VER_TR3_PC  : strcat(dst, ".TR2"); break;
-                    case VER_TR1_PSX :
-                    case VER_TR2_PSX :
-                    case VER_TR3_PSX : strcat(dst, ".PSX"); break;
-                    case VER_TR1_SAT : strcat(dst, ".SAT"); break;
-                    case VER_UNKNOWN :
-                        if (Stream::existsContent("level/1/TITLE.PSX")) {
-                            strcpy(dst, "level/1/TITLE.PSX");
-                            return;
-                        }
-                        if (Stream::existsContent("level/1/TITLE.PHD")) {
-                            strcpy(dst, "level/1/TITLE.PHD");
-                            return;
-                        }
-                        if (Stream::existsContent("level/1/TITLE.SAT")) {
-                            strcpy(dst, "level/1/TITLE.SAT");
-                            return;
-                        }
-                        if (Stream::existsContent("level/2/TITLE.TR2")) {
-                            strcpy(dst, "level/2/TITLE.TR2");
-                            return;
-                        }
-                        if (Stream::existsContent("level/2/TITLE.PSX")) {
-                            strcpy(dst, "level/2/TITLE.PSX");
-                            return;
-                        }
-                        if (Stream::existsContent("level/3/TITLE.TR2")) {
-                            strcpy(dst, "level/3/TITLE.TR2");
-                            return;
-                        }
-                        if (Stream::existsContent("level/3/TITLE.PSX")) {
-                            strcpy(dst, "level/3/TITLE.PSX");
-                            return;
-                        }
-                        ASSERT(false); //
-                        break;
-                    default : ASSERT(false);
-                }
-            #endif
+        Version byId = getGameVersionByLevel(id);
+        const GameFlow::Entry *e = flow.get(byId != VER_UNKNOWN ? byId : version, id);
+        if (!e) {
+            LOG("level %s is not listed in %s\n", LEVEL_INFO[id].id, flow.path);
+            e = flow.entries + flow.title;
         }
+        flow.findFile(dst, *e, version);
     }
 
     const char* getGameSoundsFile(Version version) {
+        if (flow.type == GameFlow::typeOf(version)) { // the folders of the gameflow come first
+            static char path[64];
+            const char *roots[]   = { "data", "audio" };
+            const char *folders[] = { flow.dataFolder, flow.musicFolder };
+            for (int i = 0; i < 2; i++) {
+                if (!*folders[i]) continue;
+                sprintf(path, "%s/%s/MAIN.SFX", roots[i], folders[i]);
+                if (Stream::existsContent(path))
+                    return path;
+            }
+        }
+
         if (version == VER_TR2_PC) {
             CHECK_FILE("data/MAIN.SFX");    // PC
             CHECK_FILE("MAIN.SFX");         // Android
@@ -1229,19 +1124,20 @@ namespace TR {
         }
     }
 
-    bool getVideoTrack(LevelID id, Stream::Callback callback, void *userData) {
-        char title[32];
+    bool getVideoTrack(Stream::Callback callback, void *userData) {
+        char title[64];
 
-        const char *str = NULL;
-        switch (id) {
-        // TR1
-            case LVL_TR1_TITLE : str = isGameEnded ? NULL : "CAFE"; break;
-            case LVL_TR1_4     : str = "LIFT";   break;
-            case LVL_TR1_10A   : str = "CANYON"; break;
-            case LVL_TR1_CUT_4 : str = "PRISON"; break;
-        // TR2 TODO
-        // TR3 TODO
-            default            : return false;
+        const char *str = flow.video;
+        if (!*str) return false;
+
+        if (*flow.musicFolder) {
+            char folder[64];
+            sprintf(folder, "audio/%s/", flow.musicFolder);
+            sprintf(title, "track_%s", str);
+            if (checkTrack(folder, title)) {
+                new Stream(title, callback, userData);
+                return true;
+            }
         }
 
         sprintf(title, "track_%s", str);
@@ -1271,6 +1167,38 @@ namespace TR {
 
     void getGameTrack(Version version, int track, Stream::Callback callback, void *userData) {
         char title[64];
+
+        if (flow.type == GameFlow::typeOf(version) && *flow.musicFolder) {
+            char folder[64];
+            sprintf(folder, "audio/%s/", flow.musicFolder);
+
+            if (version & VER_TR3) { // all the tracks are packed in a single file
+                char wad[80];
+                sprintf(wad, "%scdaudio.wad", folder);
+                if (Stream::existsContent(wad)) {
+                    callback(Sound::openCDAudioWAD(wad, track), userData);
+                    return;
+                }
+            } else {
+                // TR2 files are numbered as on the CD, TR1 ones may be either way
+                bool found = false;
+                if (version & VER_TR1) {
+                    sprintf(title, "track_%02d", track);
+                    found = checkTrack(folder, title);
+                }
+                if (!found) {
+                    sprintf(title, (version & VER_TR1) ? "%03d" : "track_%02d", remapTrack(version, track));
+                    found = checkTrack(folder, title);
+                }
+                if (found) {
+                    new Stream(title, callback, userData);
+                    return;
+                }
+                callback(NULL, userData);
+                return;
+            }
+        }
+
         if (useEasyStart) {
             switch (version) {
                 case VER_TR1_SAT :
@@ -1355,142 +1283,6 @@ namespace TR {
         new Stream(title, callback, userData);
     }
 
-    const char* getGameScreen(LevelID id) {
-        switch (id) {
-        // TR1
-            case LVL_TR1_TITLE :
-                CHECK_FILE("TITLEH.png");           // Android
-                CHECK_FILE("DATA/TITLEH.PCX");      // PC
-                CHECK_FILE("DELDATA/AMERTIT.RAW");  // PSX
-                CHECK_FILE("DELDATA/JAPTIT.RAW");   // PSX JAP
-                CHECK_FILE("BINDATA/USATIT.BIN");   // SEGA
-                CHECK_FILE("BINDATA/TITLE1.BIN");   // SEGA
-                return "level/1/AMERTIT.PNG";       // WEB
-            case LVL_TR1_GYM :
-                CHECK_FILE("DELDATA/GYMLOAD.RAW");
-                CHECK_FILE("BINDATA/GYM224.BIN");
-                CHECK_FILE("BINDATA/GYM.BIN");
-                return "level/1/GYMLOAD.PNG";
-            case LVL_TR1_1  :
-            case LVL_TR1_2  :
-            case LVL_TR1_3A :
-            case LVL_TR1_3B :
-                CHECK_FILE("DELDATA/AZTECLOA.RAW");
-                CHECK_FILE("BINDATA/AZTEC224.BIN");
-                CHECK_FILE("BINDATA/AZTEC.BIN");
-                return "level/1/AZTECLOA.PNG";
-            case LVL_TR1_4  :
-            case LVL_TR1_5  :
-            case LVL_TR1_6  :
-            case LVL_TR1_7A :
-            case LVL_TR1_7B :
-                CHECK_FILE("DELDATA/GREEKLOA.RAW");
-                CHECK_FILE("BINDATA/GREEK224.BIN");
-                CHECK_FILE("BINDATA/GREEK.BIN");
-                return "level/1/GREEKLOA.PNG";
-            case LVL_TR1_8A :
-            case LVL_TR1_8B :
-            case LVL_TR1_8C :
-                CHECK_FILE("DELDATA/EGYPTLOA.RAW");
-                CHECK_FILE("BINDATA/EGYPT224.BIN");
-                CHECK_FILE("BINDATA/EGYPT.BIN");
-                return "level/1/EGYPTLOA.PNG";
-            case LVL_TR1_10A :
-            case LVL_TR1_10B :
-            case LVL_TR1_10C :
-                CHECK_FILE("DELDATA/ATLANLOA.RAW");
-                CHECK_FILE("BINDATA/ATLAN224.BIN");
-                CHECK_FILE("BINDATA/ATLAN.BIN");
-                return "level/1/ATLANLOA.PNG";
-        // TR2
-            case LVL_TR2_TITLE :
-                CHECK_FILE("TITLE.png");            // Android
-                CHECK_FILE("data/TITLE.PCX");       // PC
-                CHECK_FILE("pix/title.pcx");        // PC
-                CHECK_FILE("PIXUS/TITLEUS.RAW");    // PSX US
-                CHECK_FILE("PIXJAP/TITLEJAP.RAW");  // PSX US
-                return "level/2/TITLEUS.PNG";       // WEB
-            case LVL_TR2_ASSAULT :
-            case LVL_TR2_HOUSE   :
-                CHECK_FILE("PIX/MANSION.RAW");
-                return "level/2/MANSION.PNG";
-            case LVL_TR2_WALL     :
-            case LVL_TR2_EMPRTOMB :
-            case LVL_TR2_FLOATING :
-            case LVL_TR2_XIAN     :
-                CHECK_FILE("PIX/CHINA.RAW");
-                return "level/2/CHINA.PNG";
-            case LVL_TR2_BOAT   :
-            case LVL_TR2_VENICE :
-            case LVL_TR2_OPERA  :
-                CHECK_FILE("PIX/VENICE.RAW");
-                return "level/2/VENICE.PNG";
-            case LVL_TR2_RIG      :
-            case LVL_TR2_PLATFORM :
-                CHECK_FILE("PIX/RIG.RAW");
-                return "level/2/RIG.PNG";
-            case LVL_TR2_UNWATER :
-            case LVL_TR2_KEEL    :
-            case LVL_TR2_LIVING  :
-            case LVL_TR2_DECK    :
-                CHECK_FILE("PIX/TITAN.RAW");
-                return "level/2/TITAN.PNG";
-            case LVL_TR2_SKIDOO   :
-            case LVL_TR2_MONASTRY :
-            case LVL_TR2_CATACOMB :
-            case LVL_TR2_ICECAVE  :
-                CHECK_FILE("PIX/TIBET.RAW");
-                return "level/2/TIBET.PNG";
-        // TR3
-            case LVL_TR3_TITLE :
-                CHECK_FILE("pix/TITLEUK.BMP");      // PC
-                CHECK_FILE("PIXUS/TITLEUS.RAW");    // PSX
-                CHECK_FILE("PIXJAP/TITLEJAP.RAW");  // PSX
-                return "level/3/TITLEUK.PNG";       // WEB
-            case LVL_TR3_HOUSE  :
-                CHECK_FILE("pix/HOUSE.BMP");
-                CHECK_FILE("PIX/HOUSE.RAW");
-                return "level/3/HOUSE.PNG";
-            case LVL_TR3_JUNGLE   :
-            case LVL_TR3_TEMPLE   :
-            case LVL_TR3_QUADCHAS :
-            case LVL_TR3_TONYBOSS :
-                CHECK_FILE("pix/INDIA.BMP");
-                CHECK_FILE("PIX/INDIA.RAW");
-                return "level/3/INDIA.PNG";
-            case LVL_TR3_SHORE   :
-            case LVL_TR3_CRASH   :
-            case LVL_TR3_RAPIDS  :
-            case LVL_TR3_TRIBOSS :
-                CHECK_FILE("pix/SOUTHPAC.BMP");
-                CHECK_FILE("PIX/SOUTHPAC.RAW");
-                return "level/3/SOUTHPAC.PNG";
-            case LVL_TR3_ROOFS  :
-            case LVL_TR3_SEWER  :
-            case LVL_TR3_TOWER  :
-            case LVL_TR3_OFFICE :
-            case LVL_TR3_STPAUL :
-                CHECK_FILE("pix/LONDON.BMP");
-                CHECK_FILE("PIX/LONDON.RAW");
-                return "level/3/LONDON.PNG";
-            case LVL_TR3_NEVADA   :
-            case LVL_TR3_COMPOUND :
-            case LVL_TR3_AREA51   :
-                CHECK_FILE("pix/NEVADA.BMP");
-                CHECK_FILE("PIX/NEVADA.RAW");
-                return "level/3/NEVADA.PNG";
-            case LVL_TR3_ANTARC  :
-            case LVL_TR3_MINES   :
-            case LVL_TR3_CITY    :
-            case LVL_TR3_CHAMBER :
-                CHECK_FILE("pix/ANTARC.BMP");
-                CHECK_FILE("PIX/ANTARC.RAW");
-                return "level/3/ANTARC.PNG";
-
-            default : return NULL;
-        }
-    }
-
     const char* getGameLogo(Version version) {
         if (version & VER_TR1) {
             CHECK_FILE("FMV/CORELOGO.FMV");
@@ -1514,170 +1306,6 @@ namespace TR {
             CHECK_FILE("video/3/logo.rpl");
         }
 
-        return NULL;
-    }
-
-    const char* getGameVideo(LevelID id) {
-        switch (id) {
-        // TR1
-            case LVL_TR1_TITLE :
-                if (isGameEnded) {
-                    CHECK_FILE("FMV/END.FMV");
-                    CHECK_FILE("FMV/END.RPL");
-                    CHECK_FILE("FMV/END.CPK");
-                    CHECK_FILE("video/1/END.FMV");
-                    CHECK_FILE("video/1/END.RPL");
-                    CHECK_FILE("video/1/END.CPK");
-                } else {
-                    CHECK_FILE("FMV/CAFE.FMV");
-                    CHECK_FILE("FMV/CAFE.RPL");
-                    CHECK_FILE("FMV/CAFE.CPK");
-                    CHECK_FILE("video/1/CAFE.FMV");
-                    CHECK_FILE("video/1/CAFE.RPL");
-                    CHECK_FILE("video/1/CAFE.CPK");
-                }
-                break;
-            case LVL_TR1_GYM :
-                CHECK_FILE("FMV/MANSION.FMV");
-                CHECK_FILE("FMV/MANSION.RPL");
-                CHECK_FILE("FMV/MANSION.CPK");
-                CHECK_FILE("video/1/MANSION.FMV");
-                CHECK_FILE("video/1/MANSION.RPL");
-                CHECK_FILE("video/1/MANSION.CPK");
-                break;
-            case LVL_TR1_1 :
-                CHECK_FILE("FMV/SNOW.FMV");
-                CHECK_FILE("FMV/SNOW.RPL");
-                CHECK_FILE("FMV/SNOW.CPK");
-                CHECK_FILE("video/1/SNOW.FMV");
-                CHECK_FILE("video/1/SNOW.RPL");
-                CHECK_FILE("video/1/SNOW.CPK");
-                break;
-            case LVL_TR1_4 :
-                CHECK_FILE("FMV/LIFT.FMV");
-                CHECK_FILE("FMV/LIFT.RPL");
-                CHECK_FILE("FMV/LIFT.CPK");
-                CHECK_FILE("video/1/LIFT.FMV");
-                CHECK_FILE("video/1/LIFT.RPL");
-                CHECK_FILE("video/1/LIFT.CPK");
-                break;
-            case LVL_TR1_8A :
-                CHECK_FILE("FMV/VISION.FMV");
-                CHECK_FILE("FMV/VISION.RPL");
-                CHECK_FILE("FMV/VISION.CPK");
-                CHECK_FILE("video/1/VISION.FMV");
-                CHECK_FILE("video/1/VISION.RPL");
-                CHECK_FILE("video/1/VISION.CPK");
-                break;
-            case LVL_TR1_10A :
-                CHECK_FILE("FMV/CANYON.FMV");
-                CHECK_FILE("FMV/CANYON.RPL");
-                CHECK_FILE("FMV/CANYON.CPK");
-                CHECK_FILE("video/1/CANYON.FMV");
-                CHECK_FILE("video/1/CANYON.RPL");
-                CHECK_FILE("video/1/CANYON.CPK");
-                break;
-            case LVL_TR1_10B :
-                CHECK_FILE("FMV/PYRAMID.FMV");
-                CHECK_FILE("FMV/PYRAMID.RPL");
-                CHECK_FILE("FMV/PYRAMID.CPK");
-                CHECK_FILE("video/1/PYRAMID.FMV");
-                CHECK_FILE("video/1/PYRAMID.RPL");
-                CHECK_FILE("video/1/PYRAMID.CPK");
-                break;
-            case LVL_TR1_CUT_4 :
-                CHECK_FILE("FMV/PRISON.FMV");
-                CHECK_FILE("FMV/PRISON.RPL");
-                CHECK_FILE("FMV/PRISON.CPK");
-                CHECK_FILE("video/1/PRISON.FMV");
-                CHECK_FILE("video/1/PRISON.RPL");
-                CHECK_FILE("video/1/PRISON.CPK");
-                break;
-            case LVL_TR1_EGYPT :
-                CHECK_FILE("FMV/END.FMV");
-                CHECK_FILE("FMV/END.RPL");
-                CHECK_FILE("FMV/END.CPK");
-                CHECK_FILE("video/1/END.FMV");
-                CHECK_FILE("video/1/END.RPL");
-                CHECK_FILE("video/1/END.CPK");
-                break;
-        // TR2
-            case LVL_TR2_TITLE    :
-                CHECK_FILE("FMV/ANCIENT.FMV");
-                CHECK_FILE("fmv/ANCIENT.RPL");
-                CHECK_FILE("video/2/ANCIENT.FMV");
-                CHECK_FILE("video/2/ANCIENT.RPL");
-                break;
-            case LVL_TR2_WALL     :
-                CHECK_FILE("FMV/MODERN.FMV");
-                CHECK_FILE("fmv/MODERN.RPL");
-                CHECK_FILE("video/2/MODERN.FMV");
-                CHECK_FILE("video/2/MODERN.RPL");
-                break;
-            case LVL_TR2_RIG      :
-                CHECK_FILE("FMV/LANDING.FMV");
-                CHECK_FILE("fmv/LANDING.RPL");
-                CHECK_FILE("video/2/LANDING.FMV");
-                CHECK_FILE("video/2/LANDING.RPL");
-                break;
-            case LVL_TR2_UNWATER  :
-                CHECK_FILE("FMV/MS.FMV");
-                CHECK_FILE("fmv/MS.RPL");
-                CHECK_FILE("video/2/MS.FMV");
-                CHECK_FILE("video/2/MS.RPL");
-                break;
-            case LVL_TR2_SKIDOO   :
-                CHECK_FILE("FMV/CRASH.FMV");
-                CHECK_FILE("fmv/CRASH.RPL");
-                CHECK_FILE("video/2/CRASH.FMV");
-                CHECK_FILE("video/2/CRASH.RPL");
-                break;
-            case LVL_TR2_EMPRTOMB :
-                CHECK_FILE("FMV/JEEP.FMV");
-                CHECK_FILE("fmv/JEEP.RPL");
-                CHECK_FILE("video/2/JEEP.FMV");
-                CHECK_FILE("video/2/JEEP.RPL");
-                break;
-            case LVL_TR2_HOUSE    :
-                CHECK_FILE("FMV/END.FMV");
-                CHECK_FILE("fmv/END.RPL");
-                CHECK_FILE("video/2/END.FMV");
-                CHECK_FILE("video/2/END.RPL");
-                break;
-        // TR3
-            case LVL_TR3_TITLE :
-                if (isGameEnded) {
-                    CHECK_FILE("FMV/END.FMV");
-                    CHECK_FILE("fmv/Endgame.rpl");
-                    CHECK_FILE("video/3/END.FMV");
-                    CHECK_FILE("video/3/Endgame.rpl");
-                } else {
-                    CHECK_FILE("FMV/INTRO.FMV");
-                    CHECK_FILE("fmv/Intr_Eng.rpl");
-                    CHECK_FILE("video/3/INTRO.FMV");
-                    CHECK_FILE("video/3/Intr_Eng.rpl");
-                }
-                break;
-            case LVL_TR3_SHORE :
-                CHECK_FILE("FMV/LAGOON.FMV");
-                CHECK_FILE("fmv/Sail_Eng.rpl");
-                CHECK_FILE("video/3/LAGOON.FMV");
-                CHECK_FILE("video/3/Sail_Eng.rpl");
-                break;
-            case LVL_TR3_ANTARC :
-                CHECK_FILE("FMV/HUEY.FMV");
-                CHECK_FILE("fmv/Crsh_Eng.rpl");
-                CHECK_FILE("video/3/HUEY.FMV");
-                CHECK_FILE("video/3/Crsh_Eng.rpl");
-                break;
-            case LVL_TR3_STPAUL :
-                CHECK_FILE("FMV/END.FMV");
-                CHECK_FILE("fmv/Endgame.rpl");
-                CHECK_FILE("video/3/END.FMV");
-                CHECK_FILE("video/3/Endgame.rpl");
-                break;
-            default : ;
-        }
         return NULL;
     }
 

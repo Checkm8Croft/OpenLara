@@ -26,7 +26,11 @@ Classic Tomb Raider open-source engine
 ![Unwater](http://xproger.info/projects/OpenLara/shots/tr2_unwater1.jpg)
 ![Temple](http://xproger.info/projects/OpenLara/shots/tr3_temple.jpg)
 
+## New Gameflow System
+This branch implements also a new way for loading the different versions of the game, making also possible in future to build and play custom levels.
+It uses `.ini` files, learn more at [docs/GAMEFLOW.md](docs/GAMEFLOW.md)
+
+For run a game with a specific version, run `./Openlara --game=tr1`, where after the `=`, there's the name of the `.ini` file
 
 ## Credits
-
 LostArtefacts Team: for TRX, used its code for implementing these features

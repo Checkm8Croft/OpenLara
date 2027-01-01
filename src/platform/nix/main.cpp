@@ -554,8 +554,15 @@ int main(int argc, char **argv) {
     int levelNameArg = argLevelName(argc, argv);
     const char *lvlName = levelNameArg > 0 ? argv[levelNameArg] : NULL;
 
-    // the level may be stored next to the executable while it's launched from another directory
-    if (lvlName && (lvlName[0] == '/' || access(lvlName, F_OK) != 0)) {
+    // --game=NAME plays the game described by gameflow/NAME.ini
+    for (int i = 1; i < argc; i++)
+        if (!strncmp(argv[i], "--game=", 7) && !TR::flow.select(argv[i] + 7)) {
+            LOG("invalid game name: \"%s\"\n", argv[i] + 7);
+            return 1;
+        }
+
+    // the data may be stored next to the executable while it's launched from another directory
+    if ((lvlName && (lvlName[0] == '/' || access(lvlName, F_OK) != 0)) || (!lvlName && access("gameflow", F_OK) != 0)) {
         char exePath[1024];
         ssize_t len = readlink("/proc/self/exe", exePath, sizeof(exePath) - 1);
         if (len > 0) {
@@ -596,7 +603,7 @@ int main(int argc, char **argv) {
             if (updated) {
                 Game::render();
                 Core::waitVBlank();
-                glXSwapBuffers(dpy, wnd);
+                if (getenv("OL_TEST")) { static int f = 0; f++; if (f == 400) inventory->skipVideo(); if (f % 100 == 0) printf("T f=%d active=%d video=%d playVideo=%d items=%d bg=%d titleTimer=%f\n", f, int(inventory->isActive()), inventory->video != NULL, int(inventory->playVideo), inventory->itemsCount, inventory->title != NULL, inventory->titleTimer); if (f == 250 || f == 700) { int w = Core::width, h = Core::height; uint8 *px = new uint8[w*h*3]; glPixelStorei(GL_PACK_ALIGNMENT, 1); glReadPixels(0, 0, w, h, GL_RGB, GL_UNSIGNED_BYTE, px); char n[64]; sprintf(n, "/tmp/olp/s%d.ppm", f); FILE *o = fopen(n, "wb"); fprintf(o, "P6 %d %d 255\n", w, h); for (int y = h - 1; y >= 0; y--) fwrite(px + y*w*3, 3, w, o); fclose(o); delete[] px; } } glXSwapBuffers(dpy, wnd);
             }
         }
     };

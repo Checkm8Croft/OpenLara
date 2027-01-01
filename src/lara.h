@@ -3240,6 +3240,12 @@ struct Lara : Character {
                         item->flags.invisible = true;
                         game->invAdd(item->getEntity().type, 1);
 
+                        TR::Entity::Type pickupType = item->getEntity().type;
+                        if ((level->version & TR::VER_TR2) && pickupType >= TR::Entity::SECRET_1 && pickupType <= TR::Entity::SECRET_3) {
+                            saveStats.secrets |= 1 << (pickupType - TR::Entity::SECRET_1);
+                            game->playTrack(TR::TRACK_TR1_SECRET, true);
+                        }
+
                         vec4 p = game->projectPoint(vec4(item->pos, 1.0f));
 
                         #ifdef _OS_WP8

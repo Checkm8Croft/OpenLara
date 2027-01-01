@@ -1515,7 +1515,7 @@ struct Video {
             frameTex[i] = new Texture(decoder->width, decoder->height, 1, FMT_RGBA, OPT_DYNAMIC, frameData);
         }
 
-        if (!TR::getVideoTrack(id, playAsync, this)) {
+        if (!TR::getVideoTrack(playAsync, this)) {
             sample = Sound::play(decoder);
             sample->pitch = pitch;
             if (sample) {

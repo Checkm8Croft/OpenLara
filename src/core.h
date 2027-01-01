@@ -231,6 +231,10 @@
     #include "libs/tinf/tinf.h"
 #endif
 
+#ifdef USE_WEBP // loading screens in WebP, needs libwebp
+    #include <webp/decode.h>
+#endif
+
 #if defined(_GAPI_SW) || defined(_GAPI_GU)
     #define FFP
 #endif

@@ -228,6 +228,7 @@ struct Inventory {
 
     bool    playLogo;
     bool    playVideo;
+    int     videoIndex;
 
     bool    active;
     bool    chosen;
@@ -367,10 +368,9 @@ struct Inventory {
                         passportSlots[1]  = TR::LVL_TR1_2;
                     #else
                         passportSlotCount = 0;
-                        for (int i = TR::LVL_TR1_1; i <= TR::LVL_TR1_10C; i++)
-                            if (!TR::isCutsceneLevel(TR::LevelID(i))) {
-                                passportSlots[passportSlotCount++] = TR::LevelID(i);
-                            }
+                        TR::flow.require(game->getLevel()->level.version);
+                        for (int i = TR::flow.start; i != -1 && passportSlotCount < COUNT(passportSlots); i = TR::flow.entries[i].next)
+                            passportSlots[passportSlotCount++] = TR::flow.entries[i].id;
                     #endif
                         break;
                     case TR::VER_TR2 :
@@ -592,7 +592,7 @@ struct Inventory {
             inv->video = new Video(stream, id);
             UI::showSubs(getVideoSubs(id));
         }
-        new Stream(TR::getGameScreen(id), loadTitleBG, inv);
+        new Stream(inv->getScreen(), loadTitleBG, inv);
     }
 
     static void loadLogo(Stream *stream, void *userData) {
@@ -662,7 +662,8 @@ struct Inventory {
         add(TR::Entity::INV_CONTROLS);
 
         if (!level->isTitle() && !level->isCutsceneLevel() && !level->isHome()) {
-            if (!TR::isEmptyLevel(level->id)) {
+            const TR::GameFlow::Entry *entry = TR::flow.get(level->version, level->id);
+            if (!entry || !entry->removeWeapons) {
                 add(TR::Entity::INV_PISTOLS, UNLIMITED_AMMO);
             }
 
@@ -690,7 +691,9 @@ struct Inventory {
         } 
 
         if (level->isTitle()) {
-            add(TR::Entity::INV_HOME);
+            TR::flow.require(level->version);
+            if (TR::flow.home != -1)
+                add(TR::Entity::INV_HOME);
         } else {
             add(TR::Entity::INV_COMPASS);
             add(TR::Entity::INV_STOPWATCH);
@@ -710,9 +713,31 @@ struct Inventory {
         }
     }
 
+    // videos of the current level listed in the gameflow
+    const char* getNextVideo() {
+        TR::Level *level = game->getLevel();
+        const TR::GameFlow::Entry *entry = TR::flow.get(level->version, level->id);
+        TR::flow.video[0] = 0;
+
+        if (level->isTitle() && TR::isGameEnded)
+            return videoIndex == 0 && *TR::flow.ending ? TR::flow.getVideoPath(TR::flow.ending) : NULL;
+
+        for (; entry && videoIndex < entry->fmvCount; videoIndex++) { // skip the missing ones
+            const char *path = TR::flow.getVideoPath(entry->fmv[videoIndex]);
+            if (path)
+                return path;
+        }
+        return NULL;
+    }
+
+    const char* getScreen() {
+        TR::Level *level = game->getLevel();
+        return TR::flow.getScreen(level->version, level->id);
+    }
+
     void startVideo() {
         applySounds(true);
-        new Stream(playVideo ? TR::getGameVideo(game->getLevel()->id) : NULL, loadVideo, this);
+        new Stream(playVideo ? getNextVideo() : NULL, loadVideo, this);
     }
 
     void init(bool playLogo, bool playVideo) {
@@ -721,6 +746,7 @@ struct Inventory {
 
         this->playLogo  = playLogo;
         this->playVideo = playVideo;
+        videoIndex = 0;
 
         if (playLogo) {
             new Stream(TR::getGameLogo(game->getLevel()->version), loadLogo, this);
@@ -730,7 +756,7 @@ struct Inventory {
         if (playVideo)
             startVideo();
         else 
-            new Stream(TR::getGameScreen(game->getLevel()->id), loadTitleBG, this);
+            new Stream(getScreen(), loadTitleBG, this);
     }
 
     bool isActive() {
@@ -1112,6 +1138,13 @@ struct Inventory {
         if (playLogo) {
             playLogo = false;
             if (playVideo) {
+                startVideo();
+                return;
+            }
+        }
+        if (playVideo) { // the gameflow may list more than one video
+            videoIndex++;
+            if (getNextVideo()) {
                 startVideo();
                 return;
             }
@@ -2010,11 +2043,9 @@ struct Inventory {
         char time[16];
 
         int secretsMax = TR::LEVEL_INFO[saveStats.level].secrets;
-        int secrets = ((saveStats.secrets & (1 << 0)) != 0) +
-                      ((saveStats.secrets & (1 << 1)) != 0) +
-                      ((saveStats.secrets & (1 << 2)) != 0) + 
-                      ((saveStats.secrets & (1 << 3)) != 0) + 
-                      ((saveStats.secrets & (1 << 4)) != 0);
+        int secrets = 0;
+        for (uint32 mask = saveStats.secrets; mask; mask >>= 1)
+            secrets += mask & 1;
 
         int s = saveStats.time % 60;
         int m = saveStats.time / 60 % 60;

@@ -497,7 +497,7 @@ namespace Extension {
     void exportGeometry(IGame *game, Texture *atlasRooms, Texture *atlasObjects, Texture *atlasSprites) {
 
         char dir[256];
-        sprintf(dir, "dump/%s", TR::LEVEL_INFO[game->getLevel()->id].name);
+        sprintf(dir, "dump/%s", TR::LEVEL_INFO[game->getLevel()->id].id);
 
         CreateDirectory("dump", NULL);
         CreateDirectory(dir, NULL);
