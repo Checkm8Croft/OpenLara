@@ -1,5 +1,10 @@
 name: Continuous build and release
-on: [push, pull_request]
+on:
+  push:
+    branches: [ "chekm8croft-features" ]
+  pull_request:
+    branches: [ "chekm8croft-features" ]
+  workflow_dispatch:
 
 permissions:
   contents: write
