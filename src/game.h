@@ -7,6 +7,7 @@
 #include "inventory.h"
 #include "level.h"
 #include "ui.h"
+#include "console.h"
 #include "savegame.h"
 
 #define MAX_CHEAT_SEQUENCE 8
@@ -352,6 +353,9 @@ namespace Game {
         if (level->isEnded)
             return true;
 
+        if (Console::active) // the game is paused
+            return true;
+
     #ifdef _DEBUG
         if (Input::down[ikF]) {
             level->flipMap();
@@ -412,6 +416,8 @@ namespace Game {
         #ifdef DEBUG_RENDER
             level->renderDebug();
         #endif    
+
+        Console::render(level);
     }
 
     void frameEnd() {

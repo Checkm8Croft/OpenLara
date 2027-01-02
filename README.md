@@ -1,4 +1,4 @@
-# OpenLara
+# OpenLara - Checkm8Croft Feaures
 Classic Tomb Raider open-source engine
 
 [WebGL build with demo level](http://xproger.info/projects/OpenLara/)
@@ -25,6 +25,10 @@ Classic Tomb Raider open-source engine
 ![Opera](http://xproger.info/projects/OpenLara/shots/tr2_opera.jpg)
 ![Unwater](http://xproger.info/projects/OpenLara/shots/tr2_unwater1.jpg)
 ![Temple](http://xproger.info/projects/OpenLara/shots/tr3_temple.jpg)
+
+### NOTE
+
+All the tests are made with the nix build
 
 ## New Gameflow System
 This branch implements also a new way for loading the different versions of the game, making also possible in future to build and play custom levels.

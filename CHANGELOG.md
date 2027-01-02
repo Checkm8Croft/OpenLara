@@ -19,6 +19,10 @@
 ## Engine
 - Implement dynamic gameflow with .ini files
 - Add CLI Argument Helper: you can play a level by indicating a level by the CLI  -> `./OpenLara level2.phd`
+- Introduce Commands Console
 
 ## Lara's Home
 - Implemented Assault Course Stages
+
+## Console Commands
+- Add `play` command

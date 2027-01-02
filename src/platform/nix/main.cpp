@@ -447,6 +447,32 @@ void WndProc(const XEvent &e, Display* dpy, Window wnd) {
                 toggle_fullscreen(dpy,wnd);
                 break;
             }
+            if (e.type == KeyPress) {
+                // the typed character, so that "/" works with every keyboard layout
+                XKeyEvent event = e.xkey;
+                char   text[8];
+                KeySym sym;
+                int    length = XLookupString(&event, text, sizeof(text), &sym, NULL);
+
+                if (Console::active) {
+                    if (sym == XK_Return || sym == XK_KP_Enter)
+                        Console::onKey(Game::level, Console::CONSOLE_ENTER);
+                    else if (sym == XK_BackSpace)
+                        Console::onKey(Game::level, Console::CONSOLE_BACKSPACE);
+                    else if (sym == XK_Escape)
+                        Console::onKey(Game::level, Console::CONSOLE_ESCAPE);
+                    else if (sym == XK_Up)
+                        Console::onKey(Game::level, Console::CONSOLE_UP);
+                    else if (length == 1)
+                        Console::onChar(text[0]);
+                    break;
+                }
+
+                if (length == 1 && text[0] == '/') {
+                    Console::open(Game::level);
+                    break;
+                }
+            }
             Input::setDown(keyToInputKey(dpy, e.xkey), e.type == KeyPress);
             break;
         case ButtonPress :
